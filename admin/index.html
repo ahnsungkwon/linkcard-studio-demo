@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111111">
+<title>Linkcard Admin · 운영자 콘솔</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet">
+<style>:root{--bg:#EDF0F4;--sf:#fff;--ink:#111;--t2:#3F4752;--t3:#6B7480;--ln:#E2E7EE;--ac:#4681F5;--acd:#2F6BEA;--acl:#EAF1FE;--wb:#FFEEDF;--wt:#A0490F;--rd:#D92D3A;--rdl:#FDECEE;--gn:#1E9447;--gnl:#E2FAE8;--vi:#6A47DD;--vil:#EFEAFF;--sh:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05);--shm:0 30px 80px rgba(16,24,40,.25)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans KR','Noto Sans KR',system-ui,sans-serif;letter-spacing:-.02em;font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;white-space:nowrap;font-feature-settings:'liga';font-variation-settings:'FILL' 1,'wght' 500;display:inline-block;font-size:20px;vertical-align:middle;width:1em;overflow:hidden}
+a{color:var(--acd)}
+/* shell */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--ln);padding:16px 12px;display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 10px 16px}.brand .lg{width:34px;height:34px;border-radius:10px;background:#111;color:#fff;display:grid;place-items:center}.brand b{font-size:15px}.brand small{display:block;color:var(--t3);font-size:11px}
+.ng{font-size:11px;color:var(--t3);padding:14px 12px 6px;font-weight:600}
+.nv{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:0;background:none;cursor:pointer;text-align:left;width:100%;color:var(--t2);font-weight:500}
+.nv:hover{background:#F3F5F8}.nv.on{background:#111;color:#fff}.nv .bd{margin-left:auto}
+.bd{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--rd);color:#fff;font-size:11px;font-weight:700;display:inline-grid;place-items:center}
+.nv.on .bd{background:#fff;color:#111}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;background:rgba(237,240,244,.86);backdrop-filter:blur(10px);display:flex;align-items:center;gap:10px;padding:12px 28px}
+.top h1{font-size:20px;margin:0;font-weight:700}
+.sbox{margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ln);border-radius:999px;padding:8px 14px;min-width:260px;color:var(--t3);cursor:pointer}
+.sbox kbd{margin-left:auto;font-size:11px;border:1px solid var(--ln);border-radius:6px;padding:1px 6px}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:#fff;display:grid;place-items:center;cursor:pointer;position:relative;flex:0 0 40px}
+.ib .bd{position:absolute;top:-4px;right:-4px}
+.content{padding:8px 28px 40px;display:flex;flex-direction:column;gap:16px;max-width:1280px;width:100%}
+.tabbar{display:none}
+.rolebar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t3)}
+/* parts */
+.card{background:var(--sf);border-radius:20px;box-shadow:var(--sh);padding:20px}
+.card h3{margin:0 0 12px;font-size:16px}.card h3 small{font-weight:400;color:var(--t3);font-size:12px;margin-left:6px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sp{flex:1}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g21{grid-template-columns:2fr 1fr}
+.kpi{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi .l{color:var(--t3);font-size:12px;display:flex;align-items:center;gap:6px}.kpi .v{font-size:24px;font-weight:700}.kpi .d{font-size:12px}
+.up{color:var(--gn)}.dn{color:var(--rd)}
+.note{color:var(--t3);font-size:12px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--ln);background:#fff;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{background:#F6F8FA}.btn.k{background:#111;color:#fff;border-color:#111}.btn.b{background:var(--ac);color:#fff;border-color:var(--ac)}.btn.r{color:var(--rd);border-color:#F3C5CA}.btn.s{height:32px;padding:0 12px;font-size:13px}.btn .ms{font-size:18px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tag{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:99px;background:#EEF1F4;color:var(--t2);font-size:11px;font-weight:600;white-space:nowrap}
+.tag.b{background:var(--acl);color:var(--acd)}.tag.g{background:var(--gnl);color:var(--gn)}.tag.r{background:var(--rdl);color:var(--rd)}.tag.o{background:var(--wb);color:var(--wt)}.tag.v{background:var(--vil);color:var(--vi)}.tag.k{background:#111;color:#fff}
+.in{height:40px;border:1px solid var(--ln);border-radius:12px;padding:0 12px;background:#fff;min-width:0}textarea.in{height:auto;padding:10px 12px;resize:vertical;width:100%}
+.in:focus,.btn:focus-visible,.nv:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.fl{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.fl>span{font-size:12px;color:var(--t2);font-weight:600}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}
+.chip{height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--ln);background:#fff;cursor:pointer;white-space:nowrap;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:#111;color:#fff;border-color:#111}.chip .n{font-size:11px;opacity:.7}
+/* list */
+.lbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.lsearch{flex:1 1 220px;display:flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:12px;padding:0 10px;height:40px;background:#fff}.lsearch input{border:0;outline:0;flex:1;min-width:0;background:none}
+table.t{width:100%;border-collapse:collapse}
+.t th{font-size:12px;color:var(--t3);font-weight:600;text-align:left;padding:10px 8px;border-bottom:1px solid var(--ln);white-space:nowrap;cursor:pointer;user-select:none}
+.t td{padding:12px 8px;border-bottom:1px solid #F0F2F5;vertical-align:middle}
+.t tr.rw{cursor:pointer}.t tr.rw:hover td{background:#F8FAFC}.t tr.sel td{background:var(--acl)}
+.t .ck,.mc .ck{width:18px;height:18px;accent-color:#111;cursor:pointer}
+.mlist{display:none;flex-direction:column;gap:8px}
+.mc{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px;cursor:pointer}
+.mc.sel{border-color:var(--ac);background:var(--acl)}
+.mc .mt{flex:1;min-width:0}.mc .mt b{display:block;font-size:15px}.mc .mt .s{color:var(--t3);font-size:12px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mc .mt .m{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bulk{position:sticky;bottom:16px;z-index:15;display:flex;align-items:center;gap:8px;background:#111;color:#fff;border-radius:999px;padding:8px 8px 8px 18px;box-shadow:var(--shm);flex-wrap:wrap;margin-top:12px}
+.bulk .btn{height:34px;background:#2A2A2A;border-color:#2A2A2A;color:#fff}
+.empty{padding:40px 10px;text-align:center;color:var(--t3)}.empty .ms{font-size:40px;display:block;margin:0 auto 8px;color:#C7CDD5}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:0 0 36px}
+.who{display:flex;align-items:center;gap:10px;min-width:0}.who b{display:block;white-space:nowrap}.who small{color:var(--t3);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* drawer & modal */
+.scrim{position:fixed;inset:0;background:rgba(17,17,17,.35);z-index:50;animation:fi .15s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;z-index:51;display:flex;flex-direction:column;box-shadow:var(--shm);animation:sl .2s}
+.dh{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--ln)}.dh h2{margin:0;font-size:17px;flex:1;min-width:0}
+.db{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+.df{padding:12px 20px;border-top:1px solid var(--ln);display:flex;gap:8px;flex-wrap:wrap}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,calc(100% - 32px));max-height:86vh;overflow:auto;background:#fff;border-radius:20px;z-index:61;box-shadow:var(--shm);padding:22px}
+.modal h2{margin:0 0 8px;font-size:18px}
+.modal.cmd{top:12vh;transform:translateX(-50%);padding:0;width:min(600px,calc(100% - 24px))}
+.cmd .ci{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--ln)}.cmd .ci input{border:0;outline:0;flex:1;font-size:16px}
+.cmd .cr{max-height:56vh;overflow:auto;padding:8px}
+.cmd .it{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;width:100%;border:0;background:none;text-align:left}.cmd .it:hover,.cmd .it.on{background:#F3F5F8}.cmd .it small{color:var(--t3);margin-left:auto}
+.cmd .gh{font-size:11px;color:var(--t3);padding:8px 12px 4px;font-weight:600}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:13px}.kv dt{color:var(--t3)}.kv dd{margin:0;min-width:0;word-break:break-all}
+.sec h4{margin:0 0 8px;font-size:13px;color:var(--t2)}
+.tl{display:flex;flex-direction:column;gap:10px;font-size:13px}.tl div{display:flex;gap:10px}.tl time{color:var(--t3);white-space:nowrap;font-size:12px;min-width:72px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;border-radius:999px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:12px;z-index:80;box-shadow:var(--shm);animation:fi .15s;max-width:calc(100% - 24px)}
+.toast button{background:#333;border:0;color:#fff;border-radius:99px;padding:6px 12px;cursor:pointer;font-weight:600}
+.imp{position:fixed;inset:0;border:4px solid #F08A24;pointer-events:none;z-index:90}
+.impbar{white-space:nowrap;position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:91;background:#F08A24;color:#fff;border-radius:0 0 14px 14px;padding:6px 8px 6px 14px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.impbar button{background:#fff;color:#A0490F;border:0;border-radius:99px;padding:4px 10px;font-weight:700;cursor:pointer}
+.todo{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:0;background:#F6F8FA;cursor:pointer;width:100%;text-align:left}
+.todo:hover{background:#EEF2F7}.todo .ti{width:38px;height:38px;border-radius:12px;display:grid;place-items:center}.todo b{flex:1}.todo .n{font-size:20px;font-weight:700}
+.bar{height:8px;border-radius:99px;background:#EEF1F4;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:99px}
+.sw{width:44px;height:26px;border-radius:99px;background:#CFD4DB;border:0;position:relative;cursor:pointer;flex:0 0 44px}.sw i{position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .18s;box-shadow:0 1px 3px rgba(0,0,0,.2)}.sw.on{background:#111}.sw.on i{left:21px}
+.diff{border:1px solid var(--ln);border-radius:12px;overflow:hidden;font-size:13px}.diff div{padding:8px 12px;border-top:1px solid #F0F2F5}.diff div:first-child{border-top:0}.diff .del{background:#FFF1F2;text-decoration:line-through;color:#9F1D2A}.diff .add{background:#EEFBF1;color:#14632F}.diff .lab{background:#F6F8FA;color:var(--t3);font-size:11px;font-weight:600}
+mark.flag{background:#FFE08A;border-radius:4px;padding:0 2px}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:8px 0;font-size:13px}.chk .ms{font-size:18px}
+.heat td{text-align:center;font-size:12px;padding:6px 4px;border-radius:6px}
+@keyframes fi{from{opacity:0}}@keyframes sl{from{transform:translateX(40px);opacity:0}}@keyframes su{from{transform:translateY(40px);opacity:0}}
+@media (max-width:1100px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+ .app{grid-template-columns:1fr}.side{display:none}
+ .top{padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}.top h1{font-size:18px}
+ .sbox{min-width:0;padding:0;width:40px;height:40px;justify-content:center}.sbox span:not(.ms),.sbox kbd{display:none}
+ .content{padding:4px 12px calc(96px + env(safe-area-inset-bottom));gap:12px}
+ .card{padding:16px;border-radius:18px}
+ .g2,.g21,.g3{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}
+ .kpi .v{font-size:20px}
+ .dt{display:none}.mlist{display:flex}
+ .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#111;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .tabbar button{flex:1;border:0;background:none;color:#9AA1AB;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 0;cursor:pointer;position:relative;min-height:52px;justify-content:center}
+ .tabbar button.on{color:#fff}.tabbar .bd{position:absolute;top:2px;left:calc(50% + 6px);height:18px;min-width:18px;font-size:10px}
+ .drawer{top:auto;height:92vh;border-radius:20px 20px 0 0;animation:su .2s}
+ .bulk{bottom:calc(80px + env(safe-area-inset-bottom));border-radius:18px}
+ .btn{height:44px}.btn.s{height:38px}.chip{height:36px}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+ .rolebar{display:none}
+ .impbar{top:auto;bottom:calc(76px + env(safe-area-inset-bottom));border-radius:14px}
+}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;z-index:61;padding:12px 12px calc(16px + env(safe-area-inset-bottom));animation:su .2s;max-height:80vh;overflow:auto}
+.sheet .grab{width:40px;height:4px;border-radius:9px;background:#D5DAE0;margin:0 auto 10px}
+.sheet .nv{padding:14px 12px}
+</style></head><body><div id="app"></div>
+<script>/* ===== Linkcard Admin 코어 ===== */
+const KEY='linkcard-admin-v1';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const pad=n=>String(n).padStart(2,'0');
+const DAY=864e5,NOW=Date.now();
+const fD=t=>{const d=new Date(t);return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`};
+const fT=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return '방금';if(m<60)return m+'분 전';const h=Math.round(m/60);if(h<24)return h+'시간 전';const d=Math.round(h/24);return d<31?d+'일 전':fD(t)};
+const won=n=>(Math.round(n)||0).toLocaleString('ko-KR')+'원';
+const ic=(n,s)=>`<span class="ms"${s?` style="font-size:${s}px"`:''} aria-hidden="true">${n}</span>`;
+const AVC=[['#EAF1FE','#2F6BEA'],['#DDF7F3','#0E8A7E'],['#EFEAFF','#6A47DD'],['#FFEEDF','#C8601A'],['#FFE8F0','#C92A63'],['#FFF5CF','#A86A00']];
+const av=(name,i)=>{const c=AVC[(String(name).charCodeAt(0)+(i||0))%AVC.length];return `<span class="av" style="background:${c[0]};color:${c[1]}">${esc(String(name||'?').slice(0,1))}</span>`};
+/* 시드 난수(같은 샘플이 늘 같게) */
+let _sd=7;const rnd=()=>{_sd=(_sd*16807)%2147483647;return (_sd-1)/2147483646};const pick=a=>a[Math.floor(rnd()*a.length)];const rint=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+
+/* ===== 상태 ===== */
+let S=null;
+const MODS={},ORDER=[];
+const U={view:'home',lists:{},drawer:null,modal:null,imp:null,role:null,more:false};
+function load(){try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return null}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},200)}
+function seed(){_sd=7;const s={v:1,mods:{},audit:[],me:{name:'성권',role:'owner'},role:'owner',created:Date.now()};ORDER.forEach(id=>{const m=MODS[id];if(m.seed)m.seed(s)});return s}
+const modOn=id=>!S||!S.mods||S.mods[id]!==false;
+const ROLES={owner:{n:'최고 관리자',d:'모든 메뉴와 설정'},review:{n:'심의 담당자',d:'소속사 준법감시 · 심의함만'},cs:{n:'CS 담당',d:'회원·문의·신고 · 결제 보기'},fin:{n:'재무 담당',d:'결제·정산·환불·통계'}};
+const canSee=id=>{const m=MODS[id];if(!m)return false;const r=S.role||'owner';return r==='owner'||!m.roles||m.roles.includes(r)};
+
+/* ===== 감사 로그 ===== */
+function audit(act,target,reason){S.audit.unshift({id:uid(),t:Date.now(),who:(ROLES[S.role]||{}).n||'관리자',act,target:target||'',reason:reason||''});if(S.audit.length>500)S.audit.length=500}
+
+/* ===== 실행 + 되돌리기 ===== */
+function act(label,fn,opt={}){const before=JSON.stringify(S);fn();audit(label,opt.target,opt.reason);save();render();if(U.drawer&&opt.keepDrawer!==false)renderDrawer();toast(opt.msg||label+' 완료',opt.noUndo?null:['되돌리기',()=>{S=JSON.parse(before);audit('되돌리기: '+label,opt.target);save();render();if(U.drawer)renderDrawer()}])}
+
+/* ===== 토스트 ===== */
+let tT;function toast(msg,btn){$('#toast')?.remove();clearTimeout(tT);const d=document.createElement('div');d.id='toast';d.className='toast';d.setAttribute('role','status');d.innerHTML=`<span>${esc(msg)}</span>${btn?`<button>${esc(btn[0])}</button>`:''}`;if(btn)d.querySelector('button').onclick=()=>{d.remove();btn[1]()};document.body.appendChild(d);tT=setTimeout(()=>d.remove(),btn?6000:2600)}
+
+/* ===== 모달 ===== */
+function modal(html,cls=''){closeModal();const w=document.createElement('div');w.id='mw';w.innerHTML=`<div class="scrim" data-x="modal"></div><div class="modal ${cls}" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(w);setTimeout(()=>{const f=w.querySelector('input,textarea,select,button.k');f&&f.focus()},30);return w}
+function closeModal(){$('#mw')?.remove()}
+/* 사유 받는 확인창: 되돌리기 어려운 작업 */
+function confirmR({title,desc,ok='확인',danger,reasons=[],need=true,extra=''},cb){const w=modal(`<h2>${esc(title)}</h2>${desc?`<p class="note" style="font-size:13px">${desc}</p>`:''}${extra}
+ ${reasons.length?`<div class="chips" style="flex-wrap:wrap;margin:10px 0">${reasons.map(r=>`<button class="chip" data-rs="${esc(r)}">${esc(r)}</button>`).join('')}</div>`:''}
+ <label class="fl"><span>사유${need?' (필수 · 감사 기록에 남아요)':' (선택)'}</span><textarea class="in" rows="3" id="cr"></textarea></label>
+ <div class="row"><span class="sp"></span><button class="btn" data-x="modal">취소</button><button class="btn ${danger?'r':'k'}" id="cok">${esc(ok)}</button></div>`);
+ w.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{$('#cr').value=b.dataset.rs;w.querySelectorAll('[data-rs]').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#cok').onclick=()=>{const r=$('#cr').value.trim();if(need&&!r){$('#cr').focus();$('#cr').style.borderColor='var(--rd)';return}const vals={};w.querySelectorAll('[data-f]').forEach(el=>vals[el.dataset.f]=el.value);closeModal();cb(r,vals)}}
+
+/* ===== 드로어(상세) ===== */
+function openDrawer(mod,id){U.drawer={mod,id};renderDrawer()}
+function closeDrawer(){U.drawer=null;$('#dw')?.remove()}
+function renderDrawer(){$('#dw')?.remove();if(!U.drawer)return;const m=MODS[U.drawer.mod];if(!m||!m.detail)return;const d=m.detail(U.drawer.id);if(!d){U.drawer=null;return}const w=document.createElement('div');w.id='dw';w.innerHTML=`<div class="scrim" data-x="drawer"></div><aside class="drawer" role="dialog" aria-modal="true" aria-label="${esc(d.title)}"><div class="dh">${d.head||''}<h2>${esc(d.title)}</h2>${d.tag||''}<button class="ib" data-x="drawer" aria-label="닫기">${ic('close')}</button></div><div class="db">${d.body}</div>${d.foot?`<div class="df">${d.foot}</div>`:''}</aside>`;document.body.appendChild(w)}
+
+/* ===== 공통 목록(데스크톱 표 / 모바일 카드) ===== */
+function list(id,o){const L=U.lists[id]=U.lists[id]||{q:'',f:o.filters?o.filters[0].k:'',sel:[],sort:o.sort||null,dir:-1};
+ let rows=o.rows;const fc={};(o.filters||[]).forEach(f=>fc[f.k]=rows.filter(f.fn).length);
+ const fl=(o.filters||[]).find(f=>f.k===L.f);if(fl)rows=rows.filter(fl.fn);
+ if(L.q){const q=L.q.toLowerCase();rows=rows.filter(r=>o.text(r).toLowerCase().includes(q))}
+ if(L.sort){const c=o.cols.find(c=>c.k===L.sort);if(c&&c.v)rows=[...rows].sort((a,b)=>{const x=c.v(a),y=c.v(b);return (x>y?1:x<y?-1:0)*L.dir})}
+ L.sel=L.sel.filter(s=>rows.some(r=>r.id===s));const all=rows.length&&L.sel.length===rows.length;
+ const lim=L.lim||50,shown=rows.slice(0,lim);
+ return `<div class="lbar"><label class="lsearch">${ic('search')}<input data-lq="${id}" value="${esc(L.q)}" placeholder="${esc(o.ph||'검색')}" aria-label="목록 검색"></label>${o.tools||''}</div>
+ ${o.filters?`<div class="chips" style="margin-bottom:12px">${o.filters.map(f=>`<button class="chip ${L.f===f.k?'on':''}" data-lf="${id}" data-k="${f.k}">${esc(f.l)} <span class="n">${fc[f.k]}</span></button>`).join('')}</div>`:''}
+ ${rows.length?`<div class="dt"><table class="t"><thead><tr>${o.bulk?`<th style="width:32px"><input type="checkbox" class="ck" data-lall="${id}" ${all?'checked':''} aria-label="전체 선택"></th>`:''}${o.cols.filter(c=>!c.mo).map(c=>`<th data-ls="${id}" data-k="${c.k}" ${c.w?`style="width:${c.w}"`:''}>${esc(c.l)}${L.sort===c.k?(L.dir>0?' ↑':' ↓'):''}</th>`).join('')}</tr></thead><tbody>
+ ${shown.map(r=>`<tr class="rw ${L.sel.includes(r.id)?'sel':''}" data-open="${o.mod}" data-id="${r.id}">${o.bulk?`<td><input type="checkbox" class="ck" data-lsel="${id}" data-id="${r.id}" ${L.sel.includes(r.id)?'checked':''} aria-label="선택"></td>`:''}${o.cols.filter(c=>!c.mo).map(c=>`<td>${c.r(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="mlist">${shown.map(r=>{const c=o.card(r);return `<div class="mc ${L.sel.includes(r.id)?'sel':''}" data-open="${o.mod}" data-id="${r.id}">${o.bulk?`<input type="checkbox" class="ck" data-lsel="${id}" data-id="${r.id}" ${L.sel.includes(r.id)?'checked':''} aria-label="선택" style="margin-top:2px">`:''}${c.lead||''}<div class="mt"><b>${c.t}</b><div class="s">${c.s||''}</div>${c.m?`<div class="m">${c.m}</div>`:''}</div>${c.r?`<div style="text-align:right;white-space:nowrap">${c.r}</div>`:''}</div>`}).join('')}</div>
+ ${rows.length>lim?`<div style="text-align:center;margin-top:12px"><button class="btn s" data-lmore="${id}">${rows.length-lim}개 더 보기</button></div>`:''}`
+ :`<div class="empty">${ic(o.emptyIc||'inbox')}${esc(o.empty||'해당하는 항목이 없어요')}</div>`}
+ ${o.bulk&&L.sel.length?`<div class="bulk"><b>${L.sel.length}개 선택</b><span class="sp"></span>${o.bulk.map((b,i)=>`<button class="btn s" data-lbulk="${id}" data-i="${i}">${ic(b.ic)} ${esc(b.l)}</button>`).join('')}<button class="btn s" data-lclear="${id}" aria-label="선택 해제">${ic('close')}</button></div>`:''}`}
+const LISTDEF={};/* 대량 작업 콜백 보관 */
+function regList(id,o){LISTDEF[id]=o;return list(id,o)}
+
+/* ===== 간단 차트 ===== */
+function spark(vals,{w=600,h=160,color='#4681F5',fill=true,labels}={}){const mx=Math.max(...vals)*1.1||1,mn=0;const X=i=>(i/(vals.length-1))*(w-20)+10,Y=v=>h-24-((v-mn)/(mx-mn))*(h-40);const p=vals.map((v,i)=>`${X(i)},${Y(v)}`).join(' ');
+ return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="추이 그래프" style="display:block">${[0,.5,1].map(f=>`<line x1="10" x2="${w-10}" y1="${Y(mx*f/1.1)}" y2="${Y(mx*f/1.1)}" stroke="#EEF1F4"/>`).join('')}${fill?`<polygon points="10,${h-24} ${p} ${w-10},${h-24}" fill="${color}" opacity=".1"/>`:''}<polyline points="${p}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${vals.map((v,i)=>i===vals.length-1?`<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="#fff" stroke="${color}" stroke-width="2.5"/>`:'').join('')}${labels?labels.map((l,i)=>l?`<text x="${X(i)}" y="${h-6}" font-size="11" fill="#6B7480" text-anchor="middle">${esc(l)}</text>`:'').join(''):''}</svg>`}
+function bars(items,{color='#4681F5'}={}){const mx=Math.max(...items.map(i=>i.v))||1;return `<div style="display:flex;flex-direction:column;gap:10px">${items.map(i=>`<div><div class="row" style="font-size:13px;margin-bottom:4px"><span>${esc(i.l)}</span><span class="sp"></span><b>${esc(i.s??i.v)}</b></div><div class="bar"><i style="width:${i.v/mx*100}%;background:${i.c||color}"></i></div></div>`).join('')}</div>`}
+
+/* ===== 셸 ===== */
+const navMods=()=>ORDER.filter(id=>modOn(id)&&MODS[id].nav&&canSee(id));
+function badge(id){const m=MODS[id];const n=m.badge?m.badge():0;return n?`<span class="bd">${n>99?'99+':n}</span>`:''}
+function render(){if(!canSee(U.view)||!modOn(U.view))U.view=navMods()[0]||'settings';const m=MODS[U.view];const groups={};navMods().forEach(id=>{const g=MODS[id].group||'';(groups[g]=groups[g]||[]).push(id)});
+ const tabs=navMods().filter(id=>MODS[id].tab).slice(0,4);
+ $('#app').innerHTML=`<div class="app"><nav class="side" aria-label="관리 메뉴"><div class="brand"><span class="lg">${ic('admin_panel_settings')}</span><span><b>Linkcard Admin</b><small>운영자 콘솔</small></span></div>
+ ${Object.entries(groups).map(([g,ids])=>`${g?`<div class="ng">${esc(g)}</div>`:''}${ids.map(id=>`<button class="nv ${U.view===id?'on':''}" data-go="${id}">${ic(MODS[id].icon)}<span>${esc(MODS[id].name)}</span>${badge(id)}</button>`).join('')}`).join('')}
+ <div class="sp"></div><div class="note" style="padding:12px">보기 역할: <b>${esc(ROLES[S.role].n)}</b><br>모든 처리는 감사 기록에 남아요.</div></nav>
+ <main class="main"><header class="top"><h1>${U.imp?esc(U.imp.name)+'님 화면':esc(m.title||m.name)}</h1><button class="sbox" data-cmd aria-label="검색">${ic('search')}<span>회원·결제·페이지 검색</span><kbd>Ctrl K</kbd></button><button class="ib" data-go="home" aria-label="오늘 할 일">${ic('notifications')}${(()=>{const n=todos().reduce((a,t)=>a+t.n,0);return n?`<span class="bd">${n}</span>`:''})()}</button></header>
+ <div class="content" id="vw">${U.imp&&MODS.users&&MODS.users.impView?MODS.users.impView():m.view()}</div></main>
+ <nav class="tabbar" aria-label="하단 메뉴">${tabs.map(id=>`<button class="${U.view===id?'on':''}" data-go="${id}">${ic(MODS[id].icon,24)}<span>${esc(MODS[id].short||MODS[id].name)}</span>${badge(id)}</button>`).join('')}<button class="${tabs.includes(U.view)?'':'on'}" data-more>${ic('menu',24)}<span>더보기</span></button></nav></div>
+ ${U.imp?`<div class="imp"></div><div class="impbar">${ic('visibility',16)} 읽기 전용 · <span id="impt"></span><button data-impend>종료</button></div>`:''}`;
+ if(m.after)m.after()}
+function todos(){const t=[];ORDER.filter(id=>modOn(id)&&canSee(id)&&MODS[id].todo).forEach(id=>MODS[id].todo().forEach(x=>{if(x.n)t.push({...x,mod:id})}));return t}
+function go(id,sub){U.view=id;if(sub)Object.assign(U,sub);closeDrawer();U.more=false;$('#mw')?.remove();render();window.scrollTo(0,0)}
+function moreSheet(){const w=modal('');w.querySelector('.modal').remove();const sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.innerHTML=`<div class="grab"></div>${navMods().map(id=>`<button class="nv ${U.view===id?'on':''}" data-go="${id}">${ic(MODS[id].icon)}<span>${esc(MODS[id].name)}</span>${badge(id)}</button>`).join('')}<div class="note" style="padding:8px 12px">보기 역할: ${esc(ROLES[S.role].n)}</div>`;w.appendChild(sh)}
+
+/* ===== 통합 검색(Ctrl K) ===== */
+function cmd(){const w=modal(`<div class="ci">${ic('search')}<input id="cq" placeholder="회원 이름·이메일, 조직, 결제번호, 페이지, 메뉴" aria-label="통합 검색"><button class="btn s" data-x="modal">닫기</button></div><div class="cr" id="crs"></div>`,'cmd');const run=()=>{const q=$('#cq').value.trim().toLowerCase();let h='';const nav=navMods().filter(id=>!q||MODS[id].name.includes(q));if(nav.length)h+=`<div class="gh">메뉴</div>`+nav.map(id=>`<button class="it" data-go="${id}">${ic(MODS[id].icon)}${esc(MODS[id].name)}</button>`).join('');
+ if(q)ORDER.filter(id=>modOn(id)&&canSee(id)&&MODS[id].search).forEach(id=>{const r=MODS[id].search(q).slice(0,6);if(r.length)h+=`<div class="gh">${esc(MODS[id].name)}</div>`+r.map(x=>`<button class="it" data-open="${x.mod||id}" data-id="${x.id}">${ic(x.ic||MODS[id].icon)}<span>${esc(x.t)}</span><small>${esc(x.s||'')}</small></button>`).join('')});
+ $('#crs').innerHTML=h||'<div class="empty">찾는 결과가 없어요</div>'};$('#cq').oninput=run;run()}
+
+/* ===== 이벤트 위임 ===== */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-open],[data-x],[data-cmd],[data-more],[data-a],[data-lf],[data-ls],[data-lsel],[data-lall],[data-lbulk],[data-lclear],[data-lmore],[data-impend]');if(!t)return;const d=t.dataset;
+ if(d.x==='modal'){closeModal();return}if(d.x==='drawer'){closeDrawer();return}
+ if(d.go){go(d.go);return}
+ if(d.cmd!=null){cmd();return}if(d.more!=null){moreSheet();return}
+ if(d.impend!=null){audit('대리 보기 종료',U.imp.name);U.imp=null;save();render();return}
+ if(d.lsel){e.stopPropagation();const L=U.lists[d.lsel];const i=L.sel.indexOf(d.id);i<0?L.sel.push(d.id):L.sel.splice(i,1);render();return}
+ if(d.lall){const L=U.lists[d.lall];const ids=$$(`.dt [data-lsel="${d.lall}"]`).map(x=>x.dataset.id);L.sel=L.sel.length===ids.length?[]:ids;render();return}
+ if(d.lclear){U.lists[d.lclear].sel=[];render();return}
+ if(d.lmore){const L=U.lists[d.lmore];L.lim=(L.lim||50)+50;render();return}
+ if(d.lf){U.lists[d.lf].f=d.k;U.lists[d.lf].sel=[];render();return}
+ if(d.ls){const L=U.lists[d.ls];if(L.sort===d.k)L.dir*=-1;else{L.sort=d.k;L.dir=-1}render();return}
+ if(d.lbulk){const L=U.lists[d.lbulk];LISTDEF[d.lbulk].bulk[+d.i].fn([...L.sel],()=>{L.sel=[]});return}
+ if(d.open){if(e.target.closest('input,button:not([data-open])'))return;closeModal();openDrawer(d.open,d.id);return}
+ if(d.a){const [mid,a]=d.a.split('.');const m=MODS[mid];if(!m||!m.act||!m.act[a])return;e.preventDefault();try{m.act[a](d.id,t,e)}catch(err){console.error(err);toast('처리 중 문제가 생겼어요')}}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.lq){const L=U.lists[t.dataset.lq];L.q=t.value;const pos=t.selectionStart;render();const n=$(`[data-lq="${t.dataset.lq}"]`);if(n){n.focus();n.setSelectionRange(pos,pos)}return}
+ if(t.dataset.i){const [mid,a]=t.dataset.i.split('.');const m=MODS[mid];m&&m.inp&&m.inp[a]&&m.inp[a](t.type==='checkbox'?t.checked:t.value,t)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.c){const [mid,a]=t.dataset.c.split('.');const m=MODS[mid];m&&m.inp&&m.inp[a]&&m.inp[a](t.type==='checkbox'?t.checked:t.value,t)}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmd()}if(e.key==='Escape'){if($('#mw'))closeModal();else if(U.drawer)closeDrawer()}if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();cmd()}});
+setInterval(()=>{if(!U.imp)return;const left=U.imp.until-Date.now();if(left<=0){audit('대리 보기 자동 종료(30분)',U.imp.name);U.imp=null;save();render();toast('30분이 지나 대리 보기를 종료했어요');return}const el=$('#impt');if(el)el.textContent=`${Math.floor(left/6e4)}:${pad(Math.floor(left%6e4/1e3))} 남음`},1000);
+
+/* ===== 모듈 API ===== */
+window.ADM={get S(){return S},set S(v){S=v},U,MODS,ORDER,mod(def){if(MODS[def.id])return;MODS[def.id]=def;ORDER.push(def.id)},render,save,go,act,audit,toast,modal,closeModal,confirmR,openDrawer,closeDrawer,renderDrawer,list:regList,spark,bars,esc,ic,av,uid,clone,fD,fT,ago,won,rnd,pick,rint,DAY,NOW,todos,ROLES,modOn,canSee,seed,KEY};
+</script>
+<!-- 기능 모듈: 블록 하나를 지우면 그 메뉴만 빠지고 나머지는 그대로 동작해요 -->
+<script data-module="home">
+/* 모듈: 홈(오늘 할 일 + 핵심 지표) */
+ADM.mod({id:'home',name:'홈',short:'홈',icon:'space_dashboard',group:'',nav:1,tab:1,title:'오늘의 운영 현황',
+ view(){const S=ADM.S;const T=ADM.todos();const us=S.users||[];const paid=us.filter(u=>u.plan!=='free'&&u.st==='active');const P=(S.prices||{pro:5900,team:7900});const mrr=paid.reduce((a,u)=>a+(P[u.plan]||0),0);
+  const d7=us.filter(u=>u.joined>Date.now()-7*DAY).length,p7=us.filter(u=>u.joined>Date.now()-14*DAY&&u.joined<=Date.now()-7*DAY).length;
+  const tr=us.filter(u=>u.trial).length;const conv=us.length?Math.round(paid.length/us.length*100):0;
+  const k=(l,i,v,d,cls)=>`<div class="kpi"><span class="l">${ic(i,16)}${l}</span><span class="v">${v}</span><span class="d ${cls||''}">${d}</span></div>`;
+  const hist=(S.mrrHist||[]).map(f=>Math.round(f*mrr/1000)*1000).concat([mrr]);
+  return `${S.role!=='owner'?`<div class="card" style="background:var(--acl)"><b>${esc(ADM.ROLES[S.role].n)} 화면으로 보는 중</b><p class="note" style="margin:4px 0 0">${esc(ADM.ROLES[S.role].d)}. 설정 > 역할에서 바꿀 수 있어요.</p></div>`:''}
+  <div class="card"><h3>오늘 처리할 일 <small>${T.length?'눌러서 바로 처리하세요':'모두 처리했어요'}</small></h3>
+  ${T.length?`<div class="grid g2">${T.map(t=>`<button class="todo" data-go="${t.mod}"><span class="ti" style="background:${t.bg||'#EAF1FE'};color:${t.fg||'#2F6BEA'}">${ic(t.ic)}</span><b>${esc(t.l)}${t.s?`<small class="note" style="display:block;font-weight:400">${esc(t.s)}</small>`:''}</b><span class="n">${t.n}</span>${ic('chevron_right')}</button>`).join('')}</div>`:`<div class="empty">${ic('task_alt')}대기 중인 일이 없어요</div>`}</div>
+  ${ADM.canSee('stats')?`<div class="grid g4">${k('월 반복 매출(MRR)','payments',won(mrr),`유료 ${paid.length}명`)}${k('신규 가입 7일','person_add',d7+'명',(d7>=p7?'▲ ':'▼ ')+Math.abs(d7-p7)+'명 (지난주 대비)',d7>=p7?'up':'dn')}${k('무료 체험 중','hourglass_top',tr+'명','체험 종료 전 안내 필요')}${k('유료 전환율','trending_up',conv+'%','전체 가입자 대비')}</div>
+  <div class="grid g21"><div class="card"><h3>MRR 추이 <small>최근 12개월</small></h3>${ADM.spark(hist,{labels:hist.map((_,i)=>i%3===2||i===hist.length-1?`${(new Date(Date.now()-(hist.length-1-i)*30*DAY)).getMonth()+1}월`:'')})}</div>
+  <div class="card"><h3>요금제 분포</h3>${ADM.bars([['free','FREE','#B8C0CC'],['pro','SOLO PRO','#4681F5'],['team','TEAM','#6A47DD']].map(([p,l,c])=>({l,v:us.filter(u=>u.plan===p&&u.st!=='left').length,s:us.filter(u=>u.plan===p&&u.st!=='left').length+'명',c})))}<p class="note" style="margin-top:12px">가격: PRO ${won(P.pro)} · TEAM ${won(P.team)} (설정에서 변경)</p></div></div>`:''}
+  <div class="card"><h3>최근 처리 기록 <small><a href="#" data-go="audit">전체 보기</a></small></h3><div class="tl">${(S.audit||[]).slice(0,6).map(a=>`<div><time>${ago(a.t)}</time><span><b>${esc(a.who)}</b> · ${esc(a.act)}${a.target?` · ${esc(a.target)}`:''}</span></div>`).join('')||'<p class="note">아직 기록이 없어요.</p>'}</div></div>`}});
+
+</script>
+<script data-module="users">
+/* 모듈: 회원 (조직 샘플도 여기서 만듦) */
+(()=>{const F='김이박최정강조윤장임한오서신권황안송류홍'.split(''),G=['민준','서연','지훈','하은','도윤','수아','예준','지우','시우','서윤','주원','하린','지호','채원','건우','유나','현우','소율','우진','다은','경미','태희','성민','지아'];
+const SRC=['인스타그램','카카오톡 공유','검색','지인 추천','소속사 단체','블로그'];
+const PLN={free:['FREE',''],pro:['PRO','b'],team:['TEAM','v']};const ST={active:['정상','g'],suspended:['정지','r'],left:['탈퇴','']};
+const planTag=p=>`<span class="tag ${PLN[p][1]}">${PLN[p][0]}</span>`,stTag=s=>`<span class="tag ${ST[s][1]}">${ST[s][0]}</span>`;
+const orgN=id=>((ADM.S.orgs||[]).find(o=>o.id===id)||{}).name||'개인';
+ADM.mod({id:'users',name:'회원',short:'회원',icon:'group',group:'고객',nav:1,tab:1,roles:['cs'],
+ seed(s){s.prices={free:0,pro:5900,team:7900};
+  s.orgs=[['o1','한빛에셋 GA','GA',40,'team','준법감시팀 박○○'],['o2','새솔파트너스 GA','GA',25,'team','컴플라이언스 이○○'],['o3','든든생명 강남지점','보험사 지점',15,'team','지점 준법담당 최○○'],['o4','바른재무 GA','GA',10,'pro',''],['o5','스마트오피스 영업팀','일반 기업',8,'team','']].map(([id,name,type,seats,plan,rev])=>({id,name,type,seats,plan,reviewer:rev,req:type!=='일반 기업',banned:type==='GA'?['원금 보장','무조건']:[],created:NOW-rint(60,300)*DAY,st:'active'}));
+  const us=[];const add=(o)=>us.push(Object.assign({id:uid(),memo:[],tags:[]},o));
+  add({name:'김하나',email:'owner@example.com',phone:'010-1234-5678',org:'o1',plan:'pro',st:'active',joined:NOW-40*DAY,last:NOW-2*36e5,pages:3,pub:2,views:1284,src:'지인 추천',ind:'보험',trial:false,tags:['파일럿']});
+  for(let i=0;i<71;i++){const n=pick(F)+pick(G);const org=rnd()<.6?pick(['o1','o1','o2','o2','o3','o4','o5']):null;const o=s.orgs.find(x=>x.id===org);const plan=o&&o.plan==='team'?'team':rnd()<.38?'pro':'free';const j=NOW-Math.floor(Math.pow(rnd(),1.6)*330*DAY)-rint(0,20)*36e5;
+   add({name:n,email:`user${100+i}@example.com`,phone:`010-${rint(2000,9899)}-${rint(1000,9999)}`,org,plan,st:rnd()<.05?'suspended':rnd()<.06?'left':'active',joined:j,last:NOW-Math.floor(Math.pow(rnd(),2)*Math.min(NOW-j,75*DAY))-rint(1,20)*36e5,pages:rint(1,plan==='free'?1:5),pub:rint(0,2),views:rint(0,2400),src:org&&rnd()<.6?'소속사 단체':pick(SRC),ind:org&&s.orgs.find(x=>x.id===org).type!=='일반 기업'?'보험':pick(['보험','부동산','자동차','일반']),trial:plan==='free'&&rnd()<.25})}
+  us.forEach(u=>{if(u.trial)u.trialEnd=NOW+rint(1,13)*DAY});s.users=us;
+  /* 지난 11개월 MRR 기록(샘플) */s.mrrHist=[.17,.22,.27,.33,.4,.47,.55,.63,.72,.81,.9].map(v=>v+(rnd()-.5)*.03)},
+ badge(){return 0},
+ impView(){const S=ADM.S;const u=S.users.find(x=>x.id===ADM.U.imp.id);if(!u)return '';const rv=(S.reviews||[]).filter(r=>r.uid===u.id);const pays=(S.pays||[]).filter(p=>p.uid===u.id);
+  return `<div class="card" style="background:#FFF6EC"><b>${ic('lock')} 읽기 전용</b><p class="note" style="margin:4px 0 0">회원이 보는 내용을 그대로 보여 줘요. 저장·게시·결제 버튼은 눌리지 않아요. 실제 서비스에서는 회원 편집기를 읽기 전용 토큰으로 열어요.</p></div>
+  <div class="grid g3">${[...Array(u.pages)].map((_,i)=>`<div class="card"><div class="row"><b>${['디지털 명함','보험 상담 페이지','재무 포트폴리오','홍보 페이지','이벤트'][i]}</b><span class="sp"></span>${i<u.pub?'<span class="tag g">공개 중</span>':'<span class="tag">비공개</span>'}</div><p class="note">linkcard.kr/${esc(u.email.split('@')[0])}${i?'/'+(i+1):''}</p><button class="btn s" disabled>편집 (읽기 전용)</button></div>`).join('')}</div>
+  <div class="grid g2"><div class="card"><h3>회원이 보는 심의 현황</h3>${rv.map(r=>`<div class="row" style="padding:6px 0;font-size:13px"><span>${esc(r.page)} ${esc(r.ver)}</span><span class="sp"></span><span class="tag ${r.st==='pending'?'o':r.st==='approved'?'g':'r'}">${r.st==='pending'?'검토 중':r.st==='approved'?'승인':'반려'}</span></div>`).join('')||'<p class="note">심의 요청이 없어요.</p>'}</div>
+  <div class="card"><h3>회원이 보는 결제 내역</h3>${pays.slice(0,5).map(p=>`<div class="row" style="padding:6px 0;font-size:13px"><span>${fD(p.t)}</span><span class="sp"></span><b>${won(p.amount)}</b></div>`).join('')||'<p class="note">결제 내역이 없어요.</p>'}</div></div>`},
+ search(q){return ADM.S.users.filter(u=>(u.name+u.email+u.phone).toLowerCase().includes(q)).map(u=>({id:u.id,t:u.name,s:u.email+' · '+PLN[u.plan][0],ic:'person'}))},
+ todo(){const n=ADM.S.users.filter(u=>u.trial&&u.trialEnd-Date.now()<3*DAY).length;return [{l:'체험 종료 3일 이내',s:'전환 안내 대상',n,ic:'hourglass_bottom',bg:'#FFF5CF',fg:'#A86A00'}]},
+ view(){const S=ADM.S;return `<div class="card">${ADM.list('users',{mod:'users',rows:S.users,ph:'이름·이메일·전화번호',bulk:[
+   {l:'플랜 변경',ic:'swap_horiz',fn:(ids,done)=>ADM.confirmR({title:`${ids.length}명 플랜 변경`,need:false,extra:`<label class="fl"><span>바꿀 플랜</span><select class="in" data-f="plan"><option value="free">FREE</option><option value="pro">PRO</option><option value="team">TEAM</option></select></label>`,ok:'변경'},(r,v)=>{ADM.act(`플랜 일괄 변경 → ${PLN[v.plan][0]}`,()=>{ids.forEach(id=>{const u=S.users.find(x=>x.id===id);u.plan=v.plan;u.trial=false});done()},{target:ids.length+'명',reason:r})})},
+   {l:'정지',ic:'block',fn:(ids,done)=>ADM.confirmR({title:`${ids.length}명 계정 정지`,desc:'정지하면 공개 페이지가 내려가고 로그인이 막혀요. 데이터는 남아요.',danger:1,ok:'정지',reasons:['약관 위반','스팸·사기 의심','본인 요청','결제 분쟁']},r=>ADM.act('계정 일괄 정지',()=>{ids.forEach(id=>S.users.find(x=>x.id===id).st='suspended');done()},{target:ids.length+'명',reason:r}))},
+   {l:'CSV 복사',ic:'content_copy',fn:ids=>{const c=v=>`"${String(v??'').replace(/"/g,'""')}"`;const t='이름,이메일,전화,소속,플랜,상태,가입일\n'+ids.map(id=>S.users.find(x=>x.id===id)).map(u=>[u.name,u.email,u.phone,orgN(u.org),PLN[u.plan][0],ST[u.st][0],fD(u.joined)].map(c).join(',')).join('\n');navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>ADM.toast(`${ids.length}명을 CSV로 복사했어요`),()=>ADM.toast('복사가 막혀 있어요'))}}],
+  filters:[{k:'all',l:'전체',fn:()=>1},{k:'paid',l:'유료',fn:u=>u.plan!=='free'&&u.st==='active'},{k:'trial',l:'체험 중',fn:u=>u.trial},{k:'ins',l:'보험업',fn:u=>u.ind==='보험'},{k:'new',l:'최근 7일 가입',fn:u=>u.joined>Date.now()-7*DAY},{k:'sleep',l:'30일 미접속',fn:u=>u.last<Date.now()-30*DAY&&u.st==='active'},{k:'sus',l:'정지',fn:u=>u.st==='suspended'}],
+  text:u=>u.name+u.email+u.phone+orgN(u.org),sort:'joined',
+  cols:[{k:'name',l:'회원',v:u=>u.name,r:u=>`<div class="who">${av(u.name)}<span><b>${esc(u.name)}</b><small>${esc(u.email)}</small></span></div>`},{k:'org',l:'소속',v:u=>orgN(u.org),r:u=>esc(orgN(u.org))},{k:'plan',l:'플랜',v:u=>u.plan,r:u=>planTag(u.plan)+(u.trial?' <span class="tag o">체험</span>':'')},{k:'st',l:'상태',v:u=>u.st,r:u=>stTag(u.st)},{k:'pages',l:'페이지',v:u=>u.pages,r:u=>`${u.pub}/${u.pages}`},{k:'joined',l:'가입',v:u=>u.joined,r:u=>fD(u.joined)},{k:'last',l:'최근 접속',v:u=>u.last,r:u=>ago(u.last)}],
+  card:u=>({lead:av(u.name),t:esc(u.name),s:esc(orgN(u.org))+' · '+esc(u.email),m:planTag(u.plan)+stTag(u.st)+(u.trial?'<span class="tag o">체험</span>':''),r:`<small class="note">${ago(u.last)}</small>`})})}</div>`},
+ detail(id){const S=ADM.S;const u=S.users.find(x=>x.id===id);if(!u)return null;const pays=(S.pays||[]).filter(p=>p.uid===id).slice(0,5);const log=(S.audit||[]).filter(a=>a.target===u.name).slice(0,6);
+  return {head:av(u.name),title:u.name,tag:planTag(u.plan)+' '+stTag(u.st),body:`
+  <dl class="kv"><dt>이메일</dt><dd>${esc(u.email)}</dd><dt>휴대폰</dt><dd>${esc(u.phone)}</dd><dt>소속</dt><dd>${esc(orgN(u.org))}</dd><dt>업종</dt><dd>${esc(u.ind)}</dd><dt>가입 경로</dt><dd>${esc(u.src)}</dd><dt>가입일</dt><dd>${fD(u.joined)}</dd><dt>최근 접속</dt><dd>${ago(u.last)}</dd><dt>페이지</dt><dd>${u.pages}개 (공개 ${u.pub}) · 30일 방문 ${u.views.toLocaleString()}</dd>${u.trial?`<dt>체험 종료</dt><dd>${fD(u.trialEnd)}</dd>`:''}${u.tags.length?`<dt>태그</dt><dd>${u.tags.map(t=>`<span class="tag b">${esc(t)}</span>`).join(' ')}</dd>`:''}</dl>
+  <div class="sec"><h4>플랜</h4><div class="row"><select class="in" data-c="users.plan" data-id="${u.id}" style="flex:1" aria-label="플랜">${Object.keys(PLN).map(p=>`<option value="${p}" ${u.plan===p?'selected':''}>${PLN[p][0]} ${p==='free'?'(무료)':won(S.prices[p])}</option>`).join('')}</select>${u.trial?`<button class="btn s" data-a="users.ext" data-id="${u.id}">체험 7일 연장</button>`:''}</div></div>
+  <div class="sec"><h4>운영 메모 <small class="note">회원에게는 보이지 않아요</small></h4>${u.memo.map(m=>`<div class="note" style="background:#F6F8FA;border-radius:10px;padding:8px 10px;margin-bottom:6px;color:var(--t2)">${esc(m.x)}<br><small>${fT(m.t)}</small></div>`).join('')}<div class="row"><input class="in" id="memo" placeholder="메모 남기기" style="flex:1"><button class="btn s" data-a="users.memo" data-id="${u.id}">추가</button></div></div>
+  <div class="sec"><h4>최근 결제</h4>${pays.length?pays.map(p=>`<div class="row" style="font-size:13px;padding:4px 0"><span>${fD(p.t)}</span><span>${esc(p.item)}</span><span class="sp"></span><b>${won(p.amount)}</b></div>`).join(''):'<p class="note">결제 내역이 없어요.</p>'}</div>
+  <div class="sec"><h4>처리 기록</h4><div class="tl">${log.map(a=>`<div><time>${fT(a.t)}</time><span>${esc(a.act)}${a.reason?` · ${esc(a.reason)}`:''}</span></div>`).join('')||'<p class="note">기록이 없어요.</p>'}</div></div>`,
+  foot:`<button class="btn" data-a="users.imp" data-id="${u.id}">${ic('visibility')} 읽기 전용 대리 보기</button><button class="btn" data-a="users.reset" data-id="${u.id}">${ic('lock_reset')} 비밀번호 재설정 메일</button><span class="sp"></span>${u.st==='suspended'?`<button class="btn k" data-a="users.unsus" data-id="${u.id}">정지 해제</button>`:u.st==='active'?`<button class="btn r" data-a="users.sus" data-id="${u.id}">계정 정지</button>`:''}`}},
+ inp:{plan(v,t){const u=ADM.S.users.find(x=>x.id===t.dataset.id);const old=u.plan;ADM.act(`플랜 변경 ${PLN[old][0]} → ${PLN[v][0]}`,()=>{u.plan=v;u.trial=false},{target:u.name})}},
+ act:{
+  ext(id){const u=ADM.S.users.find(x=>x.id===id);ADM.act('체험 7일 연장',()=>{u.trialEnd+=7*DAY},{target:u.name})},
+  memo(id){const v=$('#memo').value.trim();if(!v)return;const u=ADM.S.users.find(x=>x.id===id);ADM.act('운영 메모 추가',()=>u.memo.unshift({t:Date.now(),x:v}),{target:u.name,noUndo:1,msg:'메모를 남겼어요'})},
+  sus(id){const u=ADM.S.users.find(x=>x.id===id);ADM.confirmR({title:`${u.name}님 계정 정지`,desc:'공개 페이지가 내려가고 로그인이 막혀요. 데이터는 남아 있어 해제하면 그대로 돌아와요.',danger:1,ok:'정지',reasons:['약관 위반','스팸·사기 의심','본인 요청','결제 분쟁']},r=>ADM.act('계정 정지',()=>u.st='suspended',{target:u.name,reason:r}))},
+  unsus(id){const u=ADM.S.users.find(x=>x.id===id);ADM.act('정지 해제',()=>u.st='active',{target:u.name})},
+  reset(id){const u=ADM.S.users.find(x=>x.id===id);ADM.audit('비밀번호 재설정 메일 발송(모의)',u.name);ADM.save();ADM.toast(`${u.email}로 재설정 메일을 보냈어요 (모의)`);ADM.renderDrawer()},
+  imp(id){const u=ADM.S.users.find(x=>x.id===id);ADM.confirmR({title:'읽기 전용 대리 보기',desc:`${esc(u.name)}님이 보는 편집 화면을 그대로 확인해요. 저장·게시·결제는 막히고, 30분 뒤 자동 종료돼요. 시작 기록이 회원 측 기록에도 남아요.`,ok:'시작',reasons:['문의 재현','오류 확인','심의 요청 확인']},r=>{ADM.U.imp={id:u.id,name:u.name,until:Date.now()+30*6e4};ADM.audit('대리 보기 시작',u.name,r);ADM.save();ADM.closeDrawer();ADM.render();ADM.toast('대리 보기 중이에요. 화면 위 주황 띠에서 종료하세요')})}}});
+window.LCA_PLN=PLN;window.LCA_orgN=orgN;})();
+
+</script>
+<script data-module="orgs">
+/* 모듈: 조직·소속사 */
+ADM.mod({id:'orgs',name:'조직·소속사',short:'조직',icon:'apartment',group:'고객',nav:1,roles:['cs'],
+ search(q){return ADM.S.orgs.filter(o=>o.name.toLowerCase().includes(q)).map(o=>({id:o.id,t:o.name,s:o.type}))},
+ todo(){const n=ADM.S.orgs.filter(o=>ADM.S.users.filter(u=>u.org===o.id&&u.st!=='left').length>=o.seats).length;return [{l:'좌석이 가득 찬 조직',s:'추가 좌석 제안',n,ic:'event_seat',bg:'#EFEAFF',fg:'#6A47DD'}]},
+ view(){const S=ADM.S;const cnt=o=>S.users.filter(u=>u.org===o.id&&u.st!=='left').length;
+  return `<div class="card">${ADM.list('orgs',{mod:'orgs',rows:S.orgs,ph:'조직 이름',tools:`<button class="btn k" data-a="orgs.add">${ic('add')} 조직 추가</button>`,
+  filters:[{k:'all',l:'전체',fn:()=>1},{k:'ga',l:'GA',fn:o=>o.type==='GA'},{k:'ins',l:'보험사 지점',fn:o=>o.type==='보험사 지점'},{k:'req',l:'심의 필수',fn:o=>o.req},{k:'full',l:'좌석 부족',fn:o=>cnt(o)>=o.seats}],
+  text:o=>o.name+o.type,
+  cols:[{k:'name',l:'조직',v:o=>o.name,r:o=>`<b>${esc(o.name)}</b><br><small class="note">${esc(o.type)}</small>`},{k:'seats',l:'좌석',v:o=>cnt(o)/o.seats,r:o=>`<div style="min-width:120px"><small>${cnt(o)} / ${o.seats}</small><div class="bar"><i style="width:${Math.min(100,cnt(o)/o.seats*100)}%;${cnt(o)>=o.seats?'background:var(--rd)':''}"></i></div></div>`},{k:'plan',l:'플랜',v:o=>o.plan,r:o=>`<span class="tag ${LCA_PLN[o.plan][1]}">${LCA_PLN[o.plan][0]}</span>`},{k:'req',l:'광고 심의',v:o=>o.req,r:o=>o.req?'<span class="tag o">필수</span>':'<span class="tag">없음</span>'},{k:'rev',l:'심의 담당',v:o=>o.reviewer,r:o=>esc(o.reviewer||'—')}],
+  card:o=>({lead:`<span class="av" style="background:#EFEAFF;color:#6A47DD">${ic('apartment',18)}</span>`,t:esc(o.name),s:`${esc(o.type)} · 좌석 ${cnt(o)}/${o.seats}`,m:`<span class="tag ${LCA_PLN[o.plan][1]}">${LCA_PLN[o.plan][0]}</span>${o.req?'<span class="tag o">심의 필수</span>':''}`})})}</div>`},
+ detail(id){const S=ADM.S;const o=S.orgs.find(x=>x.id===id);if(!o)return null;const mem=S.users.filter(u=>u.org===id&&u.st!=='left');
+  return {title:o.name,tag:`<span class="tag">${esc(o.type)}</span>`,body:`
+  <div class="grid g2"><label class="fl"><span>좌석 수</span><input class="in" type="number" min="1" value="${o.seats}" data-c="orgs.seats" data-id="${o.id}"></label><label class="fl"><span>심의 담당자</span><input class="in" value="${esc(o.reviewer)}" data-c="orgs.rev" data-id="${o.id}" placeholder="이름·부서"></label></div>
+  <div class="row" style="justify-content:space-between"><span><b>광고 사전 심의 필수</b><br><small class="note">켜면 소속 회원은 게시 전에 이 조직 담당자의 승인을 받아야 해요.</small></span><button class="sw ${o.req?'on':''}" role="switch" aria-checked="${o.req}" data-a="orgs.req" data-id="${o.id}" aria-label="심의 필수"><i></i></button></div>
+  <label class="fl"><span>이 조직 금지어 (쉼표로 구분)</span><input class="in" value="${esc(o.banned.join(', '))}" data-c="orgs.ban" data-id="${o.id}"></label>
+  <div class="sec"><h4>소속 회원 ${mem.length}명</h4>${mem.slice(0,12).map(u=>`<div class="who" style="padding:6px 0;cursor:pointer" data-open="users" data-id="${u.id}">${av(u.name)}<span><b>${esc(u.name)}</b><small>${esc(u.email)}</small></span><span class="sp"></span><span class="tag ${LCA_PLN[u.plan][1]}">${LCA_PLN[u.plan][0]}</span></div>`).join('')}${mem.length>12?`<p class="note">외 ${mem.length-12}명</p>`:''}</div>`}},
+ inp:{seats(v,t){const o=ADM.S.orgs.find(x=>x.id===t.dataset.id);ADM.act(`좌석 ${o.seats} → ${v}`,()=>o.seats=Math.max(1,+v||1),{target:o.name})},
+  rev(v,t){const o=ADM.S.orgs.find(x=>x.id===t.dataset.id);ADM.act('심의 담당자 지정',()=>o.reviewer=v,{target:o.name})},
+  ban(v,t){const o=ADM.S.orgs.find(x=>x.id===t.dataset.id);ADM.act('금지어 수정',()=>o.banned=v.split(',').map(s=>s.trim()).filter(Boolean),{target:o.name})}},
+ act:{req(id){const o=ADM.S.orgs.find(x=>x.id===id);ADM.act(o.req?'심의 필수 해제':'심의 필수 설정',()=>o.req=!o.req,{target:o.name})},
+  add(){ADM.confirmR({title:'조직 추가',need:false,ok:'추가',extra:`<label class="fl"><span>이름</span><input class="in" data-f="name" placeholder="예: OO에셋 GA"></label><label class="fl"><span>유형</span><select class="in" data-f="type"><option>GA</option><option>보험사 지점</option><option>일반 기업</option></select></label><label class="fl"><span>좌석</span><input class="in" type="number" data-f="seats" value="10"></label>`},(r,v)=>{if(!v.name)return ADM.toast('이름을 입력해 주세요');const o={id:uid(),name:v.name,type:v.type,seats:+v.seats||10,plan:'team',reviewer:'',req:v.type!=='일반 기업',banned:[],created:Date.now(),st:'active'};ADM.act('조직 추가',()=>ADM.S.orgs.unshift(o),{target:v.name})})}}});
+
+</script>
+<script data-module="review">
+/* 모듈: 광고 심의 승인함 (보험 업무광고 준법감시) */
+(()=>{const ST={pending:['검토 대기','o'],approved:['승인','g'],rejected:['반려','r']};
+const REQ=['상품 가입 전 상품설명서와 약관을 꼭 읽어 보세요','심의필'];
+const DEF_BAN=['원금 보장','무조건','100%','최고','최저','업계 1위','무료 보험','손해 없는'];
+const banned=r=>{const o=(ADM.S.orgs||[]).find(x=>x.id===r.org);return [...new Set([...(ADM.S.rules?.banned||DEF_BAN),...(o?o.banned:[])])]};
+const scan=r=>{const txt=r.changes.map(c=>c.a).join(' ');return {hit:banned(r).filter(w=>txt.includes(w)),miss:(ADM.S.rules?.req||REQ).filter(w=>!txt.includes(w)&&!r.disc)}};
+const hl=(s,ws)=>{let h=esc(s);ws.forEach(w=>{h=h.split(esc(w)).join(`<mark class="flag">${esc(w)}</mark>`)});return h};
+const sla=r=>(Date.now()-r.t)/36e5;
+const slaTag=r=>r.st!=='pending'?'':sla(r)>48?`<span class="tag r">${Math.floor(sla(r))}시간 경과</span>`:sla(r)>24?`<span class="tag o">${Math.floor(sla(r))}시간</span>`:`<span class="tag">${Math.max(1,Math.floor(sla(r)))}시간</span>`;
+const uN=id=>((ADM.S.users||[]).find(u=>u.id===id)||{}).name||'회원';
+ADM.mod({id:'review',name:'광고 심의',short:'심의',icon:'verified_user',group:'처리함',nav:1,tab:1,roles:['review'],title:'광고 심의 승인함',
+ seed(s){s.rules={banned:DEF_BAN.slice(),req:REQ.slice(),validDays:365};const ins=s.users.filter(u=>u.ind==='보험'&&u.org&&s.orgs.find(o=>o.id===u.org).req);const P=[
+  ['자기소개 문구 수정',[['소개','10년 경력 보험설계사입니다.','12년 경력, 고객 상담 1,200건. 상품 가입 전 상품설명서와 약관을 꼭 읽어 보세요.']],1],
+  ['실손보험 안내 블록 추가',[['안내 블록','','실손보험 청구, 무조건 도와드립니다! 업계 1위 설계사와 상담하세요.']],0],
+  ['상담 신청 설문 연결',[['버튼','상담 신청','무료 보장 분석 신청'],['고지 문구','','상품 가입 전 상품설명서와 약관을 꼭 읽어 보세요. 심의필 [번호]']],1],
+  ['연금보험 비교표 이미지',[['이미지','','연금보험 3사 비교표 (원금 보장 표기 포함)']],0],
+  ['프로필 사진·직함 변경',[['직함','FC','수석 FC · 재무설계 상담']],1],
+  ['고객 후기 블록 추가',[['후기','','“덕분에 보험료가 30% 줄었어요” — 김○○ 고객']],0],
+  ['카카오 채널 링크 추가',[['링크','','카카오톡 1:1 상담 바로가기']],1],
+  ['암보험 상품 소개',[['상품','','손해 없는 암보험, 최저 보험료 보장']],0],
+  ['연말 인사 공지',[['공지','','한 해 고마웠습니다. 새해에도 든든하게 함께할게요.']],1]];
+  s.reviews=P.map((p,i)=>{const u=i===0?s.users[0]:pick(ins);return {id:uid(),uid:u.id,org:u.org,page:pick(['디지털 명함','보험 상담 페이지','재무 포트폴리오']),ver:'v'+rint(2,9),t:NOW-[3,9,20,30,52,6,1,70,14][i]*36e5,changes:p[1].map(([lab,b,a])=>({lab,b,a})),disc:p[2]===1&&i!==2,st:'pending',hist:[{t:NOW-[3,9,20,30,52,6,1,70,14][i]*36e5,x:'심의 요청'}]}});
+  for(let i=0;i<14;i++){const u=pick(ins);const ok=rnd()<.78;const t=NOW-rint(3,330)*DAY;s.reviews.push({id:uid(),uid:u.id,org:u.org,page:'디지털 명함',ver:'v'+rint(1,6),t,changes:[{lab:'소개',b:'',a:'보험 상담 · 보장 분석. 상품 가입 전 상품설명서와 약관을 꼭 읽어 보세요.'}],disc:1,st:ok?'approved':'rejected',no:ok?`${s.orgs.find(o=>o.id===u.org).type==='GA'?'GA':'준법'}-${new Date(t).getFullYear()}-${pad(rint(1,12))}-${rint(1000,9999)}`:'',valid:ok?t+365*DAY:0,reason:ok?'':'과장 표현 수정 필요',dt:t+rint(2,40)*36e5,hist:[{t,x:'심의 요청'},{t:t+20*36e5,x:ok?'승인':'반려'}]})}},
+ badge(){return ADM.S.reviews.filter(r=>r.st==='pending').length},
+ todo(){const R=ADM.S.reviews;return [{l:'광고 심의 대기',s:R.filter(r=>r.st==='pending'&&sla(r)>48).length+'건이 48시간을 넘겼어요',n:R.filter(r=>r.st==='pending').length,ic:'verified_user',bg:'#FFEEDF',fg:'#C8601A'},{l:'심의필 만료 30일 이내',s:'재심의 안내 필요',n:R.filter(r=>r.st==='approved'&&r.valid-Date.now()<30*DAY&&r.valid>Date.now()).length,ic:'event_busy',bg:'#FFE8F0',fg:'#C92A63'}]},
+ search(q){return ADM.S.reviews.filter(r=>(uN(r.uid)+r.page+(r.no||'')).toLowerCase().includes(q)).map(r=>({id:r.id,t:`${uN(r.uid)} · ${r.page} ${r.ver}`,s:ST[r.st][0]}))},
+ view(){const S=ADM.S;const pend=S.reviews.filter(r=>r.st==='pending');
+  return `<div class="grid g4">${[['검토 대기',pend.length,'pending_actions'],['48시간 초과',pend.filter(r=>sla(r)>48).length,'alarm'],['자동 점검 걸림',pend.filter(r=>{const x=scan(r);return x.hit.length||x.miss.length}).length,'report'],['이번 달 승인',S.reviews.filter(r=>r.st==='approved'&&r.dt>Date.now()-30*DAY).length,'task_alt']].map(([l,v,i])=>`<div class="kpi"><span class="l">${ic(i,16)}${l}</span><span class="v">${v}</span></div>`).join('')}</div>
+  <div class="card">${ADM.list('review',{mod:'review',rows:[...S.reviews].sort((a,b)=>a.st==='pending'&&b.st!=='pending'?-1:b.st==='pending'&&a.st!=='pending'?1:a.st==='pending'?a.t-b.t:b.t-a.t),ph:'설계사 이름·페이지·심의필 번호',
+  filters:[{k:'pending',l:'검토 대기',fn:r=>r.st==='pending'},{k:'flag',l:'자동 점검 걸림',fn:r=>{if(r.st!=='pending')return 0;const x=scan(r);return x.hit.length||x.miss.length}},{k:'clean',l:'점검 통과',fn:r=>{if(r.st!=='pending')return 0;const x=scan(r);return !x.hit.length&&!x.miss.length}},{k:'exp',l:'만료 임박',fn:r=>r.st==='approved'&&r.valid-Date.now()<30*DAY},{k:'done',l:'처리 완료',fn:r=>r.st!=='pending'}],
+  bulk:[{l:'점검 통과 건 일괄 승인',ic:'done_all',fn:(ids,done)=>{const ok=ids.map(id=>S.reviews.find(r=>r.id===id)).filter(r=>r.st==='pending'&&!scan(r).hit.length&&!scan(r).miss.length);if(!ok.length)return ADM.toast('자동 점검을 통과한 대기 건이 없어요');ADM.confirmR({title:`${ok.length}건 일괄 승인`,desc:'금지어·필수 문구 점검을 통과한 건만 승인돼요. 나머지는 개별 검토하세요.',need:false,ok:'승인'},r=>ADM.act(`일괄 승인 ${ok.length}건`,()=>{ok.forEach(x=>approve(x,''));done()},{reason:r}))}}],
+  text:r=>uN(r.uid)+r.page+(r.no||'')+LCA_orgN(r.org),
+  cols:[{k:'who',l:'설계사',v:r=>uN(r.uid),r:r=>`<div class="who">${av(uN(r.uid))}<span><b>${esc(uN(r.uid))}</b><small>${esc(LCA_orgN(r.org))}</small></span></div>`},{k:'page',l:'페이지·변경',v:r=>r.page,r:r=>`<b>${esc(r.page)} ${esc(r.ver)}</b><br><small class="note">${esc(r.changes.map(c=>c.lab).join(', '))}</small>`},{k:'chk',l:'자동 점검',r:r=>{if(r.st!=='pending')return '—';const x=scan(r);return x.hit.length||x.miss.length?`<span class="tag r">금지어 ${x.hit.length} · 누락 ${x.miss.length}</span>`:'<span class="tag g">통과</span>'}},{k:'st',l:'상태',v:r=>r.st,r:r=>`<span class="tag ${ST[r.st][1]}">${ST[r.st][0]}</span> ${slaTag(r)}`},{k:'t',l:'요청',v:r=>r.t,r:r=>ago(r.t)}],
+  card:r=>{const x=r.st==='pending'?scan(r):null;return {lead:av(uN(r.uid)),t:`${esc(uN(r.uid))} · ${esc(r.page)}`,s:`${esc(LCA_orgN(r.org))} · ${esc(r.changes.map(c=>c.lab).join(', '))}`,m:`<span class="tag ${ST[r.st][1]}">${ST[r.st][0]}</span>${slaTag(r)}${x?(x.hit.length||x.miss.length?`<span class="tag r">점검 ${x.hit.length+x.miss.length}건</span>`:'<span class="tag g">점검 통과</span>'):''}`}}})}</div>
+  <p class="note">자동 점검은 금지어·필수 고지 문구만 봅니다. 최종 판단은 소속사 준법감시 담당자가 해요. 업무광고는 소속 GA·보험사 준법감시인이, 상품광고·매체광고는 보험사 또는 협회 광고심의위원회가 심의합니다.</p>`},
+ detail(id){const S=ADM.S;const r=S.reviews.find(x=>x.id===id);if(!r)return null;const x=scan(r);
+  return {head:av(uN(r.uid)),title:`${uN(r.uid)} · ${r.page} ${r.ver}`,tag:`<span class="tag ${ST[r.st][1]}">${ST[r.st][0]}</span>`,body:`
+  <dl class="kv"><dt>소속</dt><dd>${esc(LCA_orgN(r.org))}</dd><dt>요청</dt><dd>${fT(r.t)} (${ago(r.t)})</dd>${r.no?`<dt>심의필 번호</dt><dd><b>${esc(r.no)}</b></dd><dt>유효기간</dt><dd>${fD(r.valid)}까지</dd>`:''}${r.reason?`<dt>반려 사유</dt><dd>${esc(r.reason)}</dd>`:''}</dl>
+  <div class="sec"><h4>바뀐 내용</h4>${r.changes.map(c=>`<div class="diff" style="margin-bottom:8px"><div class="lab">${esc(c.lab)}</div>${c.b?`<div class="del">${esc(c.b)}</div>`:''}<div class="add">${hl(c.a,x.hit)}</div></div>`).join('')}</div>
+  ${r.st==='pending'?`<div class="sec"><h4>자동 점검</h4>${x.hit.map(w=>`<div class="chk" style="color:var(--rd)">${ic('error')}<span>금지·과장 표현 <b>“${esc(w)}”</b> 발견</span></div>`).join('')}${x.miss.map(w=>`<div class="chk" style="color:var(--wt)">${ic('warning')}<span>필수 문구 누락: “${esc(w)}”</span></div>`).join('')}${!x.hit.length&&!x.miss.length?`<div class="chk" style="color:var(--gn)">${ic('check_circle')}<span>금지어 없음 · 필수 고지 포함</span></div>`:''}</div>`:''}
+  <div class="sec"><h4>이력</h4><div class="tl">${r.hist.map(h=>`<div><time>${fT(h.t)}</time><span>${esc(h.x)}</span></div>`).join('')}</div></div>`,
+  foot:r.st==='pending'?`<button class="btn r" data-a="review.rej" data-id="${r.id}">${ic('undo')} 반려·수정 요청</button><span class="sp"></span><button class="btn k" data-a="review.ok" data-id="${r.id}">${ic('verified')} 승인</button>`:r.st==='approved'?`<button class="btn" data-a="review.revoke" data-id="${r.id}">승인 취소</button>`:''}},
+ act:{
+  ok(id){const r=ADM.S.reviews.find(x=>x.id===id);const x=scan(r);const o=ADM.S.orgs.find(z=>z.id===r.org)||{type:'GA'};const no=`${o.type==='GA'?'GA':'준법'}-${new Date().getFullYear()}-${pad(new Date().getMonth()+1)}-${rint(1000,9999)}`;const v=new Date(Date.now()+(ADM.S.rules.validDays||365)*DAY);
+   ADM.confirmR({title:'심의 승인',need:false,desc:x.hit.length||x.miss.length?`<b style="color:var(--rd)">자동 점검에서 ${x.hit.length+x.miss.length}건이 걸렸어요.</b> 확인 후 승인하세요.`:'승인하면 회원 페이지에 바로 게시되고, 심의필 번호가 페이지 하단에 표시돼요.',ok:'승인하고 게시',extra:`<div class="grid g2"><label class="fl"><span>심의필 번호</span><input class="in" data-f="no" value="${no}"></label><label class="fl"><span>유효기간</span><input class="in" type="date" data-f="valid" value="${v.getFullYear()}-${pad(v.getMonth()+1)}-${pad(v.getDate())}"></label></div>`},(rs,vals)=>ADM.act('광고 심의 승인',()=>approve(r,rs,vals),{target:uN(r.uid),reason:rs}))},
+  rej(id){const r=ADM.S.reviews.find(x=>x.id===id);ADM.confirmR({title:'반려·수정 요청',desc:'사유는 설계사에게 그대로 전달돼요.',danger:1,ok:'반려',reasons:['과장·단정 표현 수정','필수 고지 문구 누락','비교 광고 근거 부족','고객 후기 사용 불가','상품광고는 보험사 심의 필요']},rs=>ADM.act('광고 심의 반려',()=>{r.st='rejected';r.reason=rs;r.dt=Date.now();r.hist.push({t:Date.now(),x:'반려: '+rs})},{target:uN(r.uid),reason:rs}))},
+  revoke(id){const r=ADM.S.reviews.find(x=>x.id===id);ADM.confirmR({title:'승인 취소',desc:'페이지가 직전 승인본으로 돌아가요.',danger:1,ok:'승인 취소'},rs=>ADM.act('심의 승인 취소',()=>{r.st='rejected';r.reason='승인 취소: '+rs;r.hist.push({t:Date.now(),x:'승인 취소'})},{target:uN(r.uid),reason:rs}))}}});
+function approve(r,rs,v){const o=ADM.S.orgs.find(z=>z.id===r.org)||{type:'GA'};r.st='approved';r.dt=Date.now();r.no=(v&&v.no)||`${o.type==='GA'?'GA':'준법'}-${new Date().getFullYear()}-${pad(new Date().getMonth()+1)}-${rint(1000,9999)}`;r.valid=v&&v.valid?new Date(v.valid).getTime():Date.now()+(ADM.S.rules.validDays||365)*DAY;r.hist.push({t:Date.now(),x:'승인 · '+r.no})}
+window.LCA_scan=scan;})();
+
+</script>
+<script data-module="billing">
+/* 모듈: 결제·정산·환불 */
+(()=>{const PS={paid:['결제 완료','g'],failed:['결제 실패','r'],refreq:['환불 요청','o'],refunded:['환불 완료',''],partial:['부분 환불','']};
+const uN=id=>((ADM.S.users||[]).find(u=>u.id===id)||{}).name||'회원';
+const SUB=[['pays','결제 내역'],['refund','환불 요청'],['fail','결제 실패'],['payout','판매 정산'],['coupon','쿠폰']];
+ADM.mod({id:'billing',name:'결제·정산',short:'결제',icon:'credit_card',group:'처리함',nav:1,tab:1,roles:['fin','cs'],
+ seed(s){const P=s.prices;const pays=[];s.users.filter(u=>u.plan!=='free').forEach(u=>{const months=Math.min(6,Math.ceil((NOW-u.joined)/(30*DAY)));for(let m=0;m<months;m++){const t=NOW-m*30*DAY-rint(0,20)*36e5;if(t<u.joined)continue;pays.push({id:uid(),no:'P'+(2612000+pays.length*7+rint(0,6)),uid:u.id,t,item:(u.plan==='pro'?'SOLO PRO':'TEAM')+' 월 구독',amount:P[u.plan],method:pick(['카드','카드','카드','카카오페이','네이버페이']),st:'paid'})}});
+  pays.sort((a,b)=>b.t-a.t);[3,7,12].forEach((i,k)=>{if(pays[i]){pays[i].st='refreq';pays[i].rr=['중복 결제','기능 불만족','실수로 결제'][k];pays[i].rt=NOW-rint(2,40)*36e5}});
+  [5,15,22,31].forEach((i,k)=>{if(pays[i]){pays[i].st='failed';pays[i].fr=['잔액 부족','카드 만료','한도 초과','카드 만료'][k];pays[i].retry=k%3;pays[i].next=NOW+(k+1)*DAY}});
+  [40,55].forEach(i=>{if(pays[i])pays[i].st='refunded'});s.pays=pays;
+  /* 판매 정산(수익화 블록 판매자) */s.payouts=[];const sellers=s.users.filter(u=>u.plan!=='free').slice(0,9);for(let w=0;w<6;w++)sellers.slice(0,rint(3,8)).forEach(u=>{const g=rint(2,40)*5000;s.payouts.push({id:uid(),uid:u.id,week:NOW-w*7*DAY,gross:g,fee:Math.round(g*.035),st:w===0?'ready':w===1&&rnd()<.3?'hold':'done',bank:pick(['국민','신한','우리','카카오뱅크'])+' ***'+rint(100,999)})});
+  s.coupons=[{id:uid(),code:'WELCOME30',d:'첫 달 30% 할인',used:41,lim:200,until:NOW+40*DAY,on:true},{id:uid(),code:'GATEAM2027',d:'GA 단체 3개월 20%',used:12,lim:100,until:NOW+90*DAY,on:true},{id:uid(),code:'BETA',d:'베타 사용자 1개월 무료',used:30,lim:30,until:NOW-5*DAY,on:false}]},
+ badge(){const p=ADM.S.pays;return p.filter(x=>x.st==='refreq').length},
+ todo(){const p=ADM.S.pays;return [{l:'환불 요청',s:'7일 안에 처리 권장',n:p.filter(x=>x.st==='refreq').length,ic:'currency_exchange',bg:'#FFE8F0',fg:'#C92A63'},{l:'결제 실패',s:'자동 재시도 중 · 연락 필요',n:p.filter(x=>x.st==='failed').length,ic:'credit_card_off',bg:'#FDECEE',fg:'#D92D3A'},{l:'이번 주 정산 대기',s:'지급 확정 필요',n:(ADM.S.payouts||[]).filter(x=>x.st==='ready').length,ic:'account_balance',bg:'#DDF7F3',fg:'#0E8A7E'}]},
+ search(q){return ADM.S.pays.filter(p=>(p.no+uN(p.uid)).toLowerCase().includes(q)).map(p=>({id:p.id,t:`${p.no} · ${uN(p.uid)}`,s:won(p.amount)+' · '+PS[p.st][0]}))},
+ view(){const S=ADM.S;const U=ADM.U;U.bsub=U.bsub||'pays';const p=S.pays;const m30=p.filter(x=>x.t>Date.now()-30*DAY);
+  const head=`<div class="grid g4">${[['최근 30일 결제',won(m30.filter(x=>x.st==='paid').reduce((a,x)=>a+x.amount,0)),'payments'],['환불 요청',p.filter(x=>x.st==='refreq').length+'건','currency_exchange'],['결제 실패',p.filter(x=>x.st==='failed').length+'건','credit_card_off'],['정산 대기',won(S.payouts.filter(x=>x.st==='ready').reduce((a,x)=>a+x.gross-x.fee,0)),'account_balance']].map(([l,v,i])=>`<div class="kpi"><span class="l">${ic(i,16)}${l}</span><span class="v">${v}</span></div>`).join('')}</div>
+  <div class="chips" role="tablist">${SUB.map(([k,l])=>`<button class="chip ${U.bsub===k?'on':''}" data-a="billing.sub" data-id="${k}" role="tab" aria-selected="${U.bsub===k}">${l}${k==='refund'?` <span class="n">${p.filter(x=>x.st==='refreq').length}</span>`:k==='fail'?` <span class="n">${p.filter(x=>x.st==='failed').length}</span>`:''}</button>`).join('')}</div>`;
+  const cols=[{k:'no',l:'결제번호',v:x=>x.no,r:x=>`<b>${x.no}</b>`},{k:'u',l:'회원',v:x=>uN(x.uid),r:x=>esc(uN(x.uid))},{k:'item',l:'항목',r:x=>esc(x.item)},{k:'amount',l:'금액',v:x=>x.amount,r:x=>`<b>${won(x.amount)}</b>`},{k:'m',l:'수단',r:x=>x.method},{k:'st',l:'상태',v:x=>x.st,r:x=>`<span class="tag ${PS[x.st][1]}">${PS[x.st][0]}</span>${x.st==='failed'?` <small class="note">재시도 ${x.retry}/3</small>`:''}`},{k:'t',l:'일시',v:x=>x.t,r:x=>fT(x.t)}];
+  const card=x=>({t:`${esc(uN(x.uid))} · ${won(x.amount)}`,s:`${x.no} · ${esc(x.item)} · ${fT(x.t)}`,m:`<span class="tag ${PS[x.st][1]}">${PS[x.st][0]}</span>${x.rr?`<span class="tag">${esc(x.rr)}</span>`:''}${x.fr?`<span class="tag">${esc(x.fr)}</span>`:''}`});
+  let body='';
+  if(U.bsub==='pays')body=ADM.list('pays',{mod:'billing',rows:p,ph:'결제번호·회원',filters:[{k:'all',l:'전체',fn:()=>1},{k:'paid',l:'완료',fn:x=>x.st==='paid'},{k:'ref',l:'환불',fn:x=>/ref|partial/.test(x.st)}],text:x=>x.no+uN(x.uid)+x.item,sort:'t',cols,card});
+  if(U.bsub==='refund')body=ADM.list('refund',{mod:'billing',rows:p.filter(x=>x.st==='refreq'),ph:'결제번호·회원',text:x=>x.no+uN(x.uid),cols:[...cols.slice(0,4),{k:'rr',l:'사유',r:x=>esc(x.rr)},{k:'rt',l:'요청',v:x=>x.rt,r:x=>ago(x.rt)}],card,empty:'처리할 환불 요청이 없어요',emptyIc:'task_alt',
+   bulk:[{l:'일괄 환불 승인',ic:'done_all',fn:(ids,done)=>ADM.confirmR({title:`${ids.length}건 환불 승인`,desc:'결제 수단으로 전액 환불돼요 (모의). 실제 서비스에서는 PG사 환불 API가 호출돼요.',need:false,ok:'환불'},r=>ADM.act(`환불 일괄 승인 ${ids.length}건`,()=>{ids.forEach(id=>{const x=p.find(y=>y.id===id);x.st='refunded';x.rd=Date.now()});done()},{reason:r}))}]});
+  if(U.bsub==='fail')body=`<p class="note" style="margin:0 0 12px">결제 실패는 1일·3일·7일 뒤 자동 재시도하고, 3번 모두 실패하면 FREE로 내려가요. 재시도 전 카드 변경 안내를 보내면 회복률이 올라가요.</p>`+ADM.list('fail',{mod:'billing',rows:p.filter(x=>x.st==='failed'),ph:'회원',text:x=>uN(x.uid),cols:[...cols.slice(0,4),{k:'fr',l:'실패 사유',r:x=>esc(x.fr)},{k:'nx',l:'다음 재시도',v:x=>x.next,r:x=>`${fD(x.next)} (${x.retry}/3)`}],card,empty:'실패한 결제가 없어요',emptyIc:'task_alt',
+   bulk:[{l:'카드 변경 안내 발송',ic:'send',fn:(ids,done)=>{ADM.act(`카드 변경 안내 ${ids.length}명 (모의)`,()=>{ids.forEach(id=>p.find(y=>y.id===id).notified=Date.now());done()},{noUndo:1,msg:`${ids.length}명에게 알림톡·메일을 보냈어요 (모의)`})}},{l:'지금 재시도',ic:'refresh',fn:(ids,done)=>ADM.act(`결제 재시도 ${ids.length}건`,()=>{ids.forEach(id=>{const x=p.find(y=>y.id===id);if(rnd()<.5){x.st='paid';x.t=Date.now()}else x.retry=Math.min(3,x.retry+1)});done()},{msg:'재시도했어요. 일부는 다시 실패할 수 있어요 (모의)'})}]});
+  if(U.bsub==='payout'){const P=S.payouts;body=`<p class="note" style="margin:0 0 12px">수익화 블록(디지털 상품·예약·후원 등) 판매 대금이에요. 수수료 3.5%를 빼고 매주 화요일 지급해요. 분쟁이 있으면 보류하세요.</p>`+ADM.list('payout',{mod:'billing',rows:P,ph:'판매자',filters:[{k:'ready',l:'지급 대기',fn:x=>x.st==='ready'},{k:'hold',l:'보류',fn:x=>x.st==='hold'},{k:'done',l:'지급 완료',fn:x=>x.st==='done'}],text:x=>uN(x.uid),
+   cols:[{k:'u',l:'판매자',v:x=>uN(x.uid),r:x=>esc(uN(x.uid))},{k:'w',l:'정산 주',v:x=>x.week,r:x=>fD(x.week-6*DAY)+' ~ '+fD(x.week).slice(5)},{k:'g',l:'판매액',v:x=>x.gross,r:x=>won(x.gross)},{k:'f',l:'수수료',r:x=>won(x.fee)},{k:'n',l:'지급액',v:x=>x.gross-x.fee,r:x=>`<b>${won(x.gross-x.fee)}</b>`},{k:'b',l:'계좌',r:x=>esc(x.bank)},{k:'st',l:'상태',r:x=>`<span class="tag ${x.st==='ready'?'b':x.st==='hold'?'o':'g'}">${x.st==='ready'?'지급 대기':x.st==='hold'?'보류':'지급 완료'}</span>`}],
+   card:x=>({t:`${esc(uN(x.uid))} · ${won(x.gross-x.fee)}`,s:`${fD(x.week)} 주 · 판매 ${won(x.gross)} · ${esc(x.bank)}`,m:`<span class="tag ${x.st==='ready'?'b':x.st==='hold'?'o':'g'}">${x.st==='ready'?'지급 대기':x.st==='hold'?'보류':'지급 완료'}</span>`}),
+   bulk:[{l:'지급 확정',ic:'account_balance',fn:(ids,done)=>ADM.confirmR({title:`${ids.length}건 지급 확정`,desc:'확정하면 펌뱅킹 이체 파일이 만들어져요 (모의).',need:false,ok:'지급 확정'},r=>ADM.act(`정산 지급 확정 ${ids.length}건`,()=>{ids.forEach(id=>P.find(y=>y.id===id).st='done');done()},{reason:r}))},{l:'보류',ic:'pause_circle',fn:(ids,done)=>ADM.confirmR({title:'정산 보류',danger:1,ok:'보류',reasons:['구매자 분쟁','신고 접수','계좌 확인 필요']},r=>ADM.act(`정산 보류 ${ids.length}건`,()=>{ids.forEach(id=>P.find(y=>y.id===id).st='hold');done()},{reason:r}))}]})}
+  if(U.bsub==='coupon')body=`<div class="row" style="margin-bottom:12px"><span class="sp"></span><button class="btn k" data-a="billing.cnew">${ic('add')} 쿠폰 만들기</button></div><div class="grid g3">${S.coupons.map(c=>`<div class="card" style="box-shadow:none;border:1px solid var(--ln)"><div class="row"><b style="font-family:monospace;font-size:16px">${esc(c.code)}</b><span class="sp"></span><button class="sw ${c.on?'on':''}" role="switch" aria-checked="${c.on}" aria-label="${esc(c.code)} 사용" data-a="billing.ctog" data-id="${c.id}"><i></i></button></div><p class="note" style="margin:6px 0">${esc(c.d)} · ${fD(c.until)}까지</p><div class="bar"><i style="width:${c.used/c.lim*100}%"></i></div><small class="note">${c.used} / ${c.lim} 사용</small></div>`).join('')}</div>`;
+  return head+`<div class="card">${body}</div>`},
+ detail(id){const S=ADM.S;const x=S.pays.find(p=>p.id===id);if(!x){const o=S.payouts.find(p=>p.id===id);if(!o)return null;return {title:`정산 · ${uN(o.uid)}`,body:`<dl class="kv"><dt>정산 주</dt><dd>${fD(o.week)}</dd><dt>판매액</dt><dd>${won(o.gross)}</dd><dt>수수료 3.5%</dt><dd>${won(o.fee)}</dd><dt>지급액</dt><dd><b>${won(o.gross-o.fee)}</b></dd><dt>계좌</dt><dd>${esc(o.bank)}</dd></dl>`}}
+  return {title:`${x.no}`,tag:`<span class="tag ${PS[x.st][1]}">${PS[x.st][0]}</span>`,body:`<dl class="kv"><dt>회원</dt><dd><a href="#" data-open="users" data-id="${x.uid}">${esc(uN(x.uid))}</a></dd><dt>항목</dt><dd>${esc(x.item)}</dd><dt>금액</dt><dd><b>${won(x.amount)}</b>${x.refAmt?` (환불 ${won(x.refAmt)})`:''}</dd><dt>결제 수단</dt><dd>${x.method}</dd><dt>일시</dt><dd>${fT(x.t)}</dd>${x.rr?`<dt>환불 사유</dt><dd>${esc(x.rr)} · ${ago(x.rt)} 요청</dd>`:''}${x.fr?`<dt>실패 사유</dt><dd>${esc(x.fr)} · 재시도 ${x.retry}/3</dd>`:''}</dl>
+   <p class="note">환불 기준(예시): 결제 후 7일 안이고 사용 이력이 없으면 전액, 그 외에는 남은 기간만큼 일할 계산.</p>`,
+   foot:x.st==='refreq'?`<button class="btn r" data-a="billing.deny" data-id="${x.id}">거절</button><button class="btn" data-a="billing.part" data-id="${x.id}">부분 환불</button><span class="sp"></span><button class="btn k" data-a="billing.refund" data-id="${x.id}">전액 환불</button>`:x.st==='paid'?`<span class="sp"></span><button class="btn" data-a="billing.refund" data-id="${x.id}">환불하기</button>`:x.st==='failed'?`<span class="sp"></span><button class="btn k" data-a="billing.retry" data-id="${x.id}">지금 재시도</button>`:''}},
+ act:{sub(k){ADM.U.bsub=k;ADM.render()},
+  refund(id){const x=ADM.S.pays.find(p=>p.id===id);ADM.confirmR({title:`${won(x.amount)} 전액 환불`,desc:'카드사 사정에 따라 3~5영업일 걸려요 (모의).',ok:'환불',need:x.st!=='refreq',reasons:['회원 요청','중복 결제','서비스 장애 보상']},r=>ADM.act('전액 환불',()=>{x.st='refunded';x.refAmt=x.amount},{target:uN(x.uid),reason:r||x.rr}))},
+  part(id){const x=ADM.S.pays.find(p=>p.id===id);const days=Math.max(0,30-Math.round((Date.now()-x.t)/DAY));const amt=Math.round(x.amount*days/30/10)*10;ADM.confirmR({title:'부분 환불',need:false,ok:'환불',extra:`<label class="fl"><span>환불 금액 (남은 ${days}일 일할 계산)</span><input class="in" type="number" data-f="amt" value="${amt}"></label>`},(r,v)=>ADM.act(`부분 환불 ${won(+v.amt)}`,()=>{x.st='partial';x.refAmt=+v.amt},{target:uN(x.uid),reason:r}))},
+  deny(id){const x=ADM.S.pays.find(p=>p.id===id);ADM.confirmR({title:'환불 거절',danger:1,ok:'거절',desc:'사유가 회원에게 안내돼요.',reasons:['환불 기간 경과','이미 사용한 기간','약관상 환불 불가']},r=>ADM.act('환불 거절',()=>{x.st='paid';x.deny=r},{target:uN(x.uid),reason:r}))},
+  retry(id){const x=ADM.S.pays.find(p=>p.id===id);ADM.act('결제 재시도',()=>{if(rnd()<.6){x.st='paid';x.t=Date.now()}else x.retry=Math.min(3,x.retry+1)},{target:uN(x.uid),msg:x.st==='failed'?'재시도했어요':'재시도했어요'})},
+  ctog(id){const c=ADM.S.coupons.find(x=>x.id===id);ADM.act(c.on?'쿠폰 중지':'쿠폰 사용',()=>c.on=!c.on,{target:c.code})},
+  cnew(){ADM.confirmR({title:'쿠폰 만들기',need:false,ok:'만들기',extra:`<label class="fl"><span>코드</span><input class="in" data-f="code" placeholder="예: SPRING20" style="text-transform:uppercase"></label><label class="fl"><span>혜택 설명</span><input class="in" data-f="d" placeholder="첫 달 20% 할인"></label><div class="grid g2"><label class="fl"><span>사용 한도</span><input class="in" type="number" data-f="lim" value="100"></label><label class="fl"><span>사용 기간(일)</span><input class="in" type="number" data-f="days" value="30"></label></div>`},(r,v)=>{if(!v.code)return ADM.toast('코드를 입력해 주세요');ADM.act('쿠폰 만들기',()=>ADM.S.coupons.unshift({id:uid(),code:v.code.toUpperCase(),d:v.d||'',used:0,lim:+v.lim||100,until:Date.now()+(+v.days||30)*DAY,on:true}),{target:v.code.toUpperCase()})})}}});})();
+
+</script>
+<script data-module="reports">
+/* 모듈: 신고·모더레이션 */
+(()=>{const CAT=['사기·스팸','개인정보 노출','사칭','허위·과장 광고','저작권 침해','불법 상품','혐오·괴롭힘','기타'];
+const ST={open:['접수','o'],actioned:['조치 완료','g'],dismissed:['기각',''],appeal:['이의 제기','v']};
+const ACT=[['warn','경고만','campaign','회원에게 경고 메일을 보내요.'],['hide','해당 링크 숨김','link_off','신고된 링크·블록만 공개 페이지에서 숨겨요.'],['unpub','페이지 비공개','visibility_off','페이지 전체를 비공개로 돌려요.'],['suspend','계정 정지','block','계정을 정지하고 모든 페이지를 내려요.']];
+const uN=id=>((ADM.S.users||[]).find(u=>u.id===id)||{}).name||'회원';
+ADM.mod({id:'reports',name:'신고 처리',short:'신고',icon:'flag',group:'처리함',nav:1,roles:['cs'],
+ seed(s){s.reports=[];const D=[['허위·과장 광고','“원금 100% 보장” 문구가 있어요',3],['사칭','다른 설계사 사진과 이름을 그대로 썼어요',1],['사기·스팸','링크를 누르면 도박 사이트로 가요',2],['개인정보 노출','고객 후기에 제 실명과 전화번호가 나와요',1],['저작권 침해','제가 찍은 사진을 허락 없이 썼어요',1],['허위·과장 광고','“업계 1위” 근거가 없어요',2],['기타','연락이 안 돼요',1]];
+  D.forEach(([c,d,n],i)=>{const u=pick(s.users);s.reports.push({id:uid(),uid:u.id,page:pick(['디지털 명함','보험 상담 페이지','홍보 페이지']),url:`linkcard.kr/${u.email.split('@')[0]}`,cat:c,detail:d,cnt:n,by:pick(['방문자(비회원)','회원','소속사 준법감시','자동 탐지']),t:NOW-rint(1,90)*36e5,st:i===6?'appeal':'open',hist:[]})});
+  for(let i=0;i<10;i++){const u=pick(s.users);const ok=rnd()<.6;s.reports.push({id:uid(),uid:u.id,page:'디지털 명함',url:`linkcard.kr/${u.email.split('@')[0]}`,cat:pick(CAT),detail:'처리된 신고',cnt:1,by:'방문자(비회원)',t:NOW-rint(5,120)*DAY,st:ok?'actioned':'dismissed',action:ok?pick(['warn','hide']):'',hist:[]})}},
+ badge(){return ADM.S.reports.filter(r=>r.st==='open'||r.st==='appeal').length},
+ todo(){const R=ADM.S.reports;return [{l:'신고 접수',s:R.filter(r=>r.st==='open'&&r.cnt>1).length+'건은 여러 번 신고됨',n:R.filter(r=>r.st==='open').length,ic:'flag',bg:'#FDECEE',fg:'#D92D3A'},{l:'이의 제기',s:'재검토 필요',n:R.filter(r=>r.st==='appeal').length,ic:'gavel',bg:'#EFEAFF',fg:'#6A47DD'}]},
+ search(q){return ADM.S.reports.filter(r=>(uN(r.uid)+r.url+r.cat).toLowerCase().includes(q)).map(r=>({id:r.id,t:`${r.cat} · ${uN(r.uid)}`,s:ST[r.st][0]}))},
+ view(){const S=ADM.S;return `<div class="card">${ADM.list('reports',{mod:'reports',rows:[...S.reports].sort((a,b)=>(b.st==='open')-(a.st==='open')||b.cnt-a.cnt||b.t-a.t),ph:'회원·주소·유형',
+  filters:[{k:'open',l:'처리 대기',fn:r=>r.st==='open'||r.st==='appeal'},{k:'multi',l:'여러 번 신고',fn:r=>r.st==='open'&&r.cnt>1},{k:'ad',l:'허위·과장 광고',fn:r=>r.cat==='허위·과장 광고'},{k:'done',l:'처리 완료',fn:r=>r.st==='actioned'||r.st==='dismissed'}],
+  bulk:[{l:'기각',ic:'do_not_disturb_on',fn:(ids,done)=>ADM.confirmR({title:`${ids.length}건 기각`,ok:'기각',reasons:['위반 아님','중복 신고','정보 부족']},r=>ADM.act(`신고 기각 ${ids.length}건`,()=>{ids.forEach(id=>{const x=S.reports.find(y=>y.id===id);x.st='dismissed';x.hist.push({t:Date.now(),x:'기각: '+r})});done()},{reason:r}))}],
+  text:r=>uN(r.uid)+r.url+r.cat+r.detail,
+  cols:[{k:'cat',l:'유형',v:r=>r.cat,r:r=>`<b>${esc(r.cat)}</b>${r.cnt>1?` <span class="tag r">${r.cnt}회</span>`:''}<br><small class="note">${esc(r.detail)}</small>`},{k:'u',l:'대상',v:r=>uN(r.uid),r:r=>`${esc(uN(r.uid))}<br><small class="note">${esc(r.url)}</small>`},{k:'by',l:'신고자',r:r=>esc(r.by)},{k:'st',l:'상태',v:r=>r.st,r:r=>`<span class="tag ${ST[r.st][1]}">${ST[r.st][0]}</span>`},{k:'t',l:'접수',v:r=>r.t,r:r=>ago(r.t)}],
+  card:r=>({t:`${esc(r.cat)} · ${esc(uN(r.uid))}`,s:esc(r.detail),m:`<span class="tag ${ST[r.st][1]}">${ST[r.st][0]}</span>${r.cnt>1?`<span class="tag r">${r.cnt}회 신고</span>`:''}<span class="tag">${esc(r.by)}</span>`,r:`<small class="note">${ago(r.t)}</small>`})})}</div>
+  <p class="note">조치 단계: 경고 → 링크 숨김 → 페이지 비공개 → 계정 정지. 회원은 조치에 이의를 제기할 수 있고, 다른 담당자가 재검토해요.</p>`},
+ detail(id){const r=ADM.S.reports.find(x=>x.id===id);if(!r)return null;return {title:r.cat,tag:`<span class="tag ${ST[r.st][1]}">${ST[r.st][0]}</span>`,body:`
+  <dl class="kv"><dt>대상 회원</dt><dd><a href="#" data-open="users" data-id="${r.uid}">${esc(uN(r.uid))}</a></dd><dt>페이지</dt><dd>${esc(r.page)} · ${esc(r.url)}</dd><dt>신고 내용</dt><dd>${esc(r.detail)}</dd><dt>신고 횟수</dt><dd>${r.cnt}회</dd><dt>신고자</dt><dd>${esc(r.by)}</dd><dt>접수</dt><dd>${fT(r.t)}</dd>${r.action?`<dt>조치</dt><dd>${esc((ACT.find(a=>a[0]===r.action)||[])[1]||r.action)}</dd>`:''}</dl>
+  ${r.st==='open'||r.st==='appeal'?`<div class="sec"><h4>조치 선택</h4><div class="grid g2">${ACT.map(a=>`<button class="todo" data-a="reports.do" data-id="${r.id}:${a[0]}"><span class="ti" style="background:${a[0]==='suspend'?'#FDECEE':'#F0F2F5'};color:${a[0]==='suspend'?'#D92D3A':'#3F4752'}">${ic(a[2])}</span><b>${a[1]}<small class="note" style="display:block;font-weight:400">${a[3]}</small></b></button>`).join('')}</div></div>`:''}
+  ${r.hist.length?`<div class="sec"><h4>이력</h4><div class="tl">${r.hist.map(h=>`<div><time>${fT(h.t)}</time><span>${esc(h.x)}</span></div>`).join('')}</div></div>`:''}`,
+  foot:r.st==='open'||r.st==='appeal'?`<button class="btn" data-a="reports.dis" data-id="${r.id}">기각</button>`:''}},
+ act:{do(v){const [id,a]=v.split(':');const r=ADM.S.reports.find(x=>x.id===id);const A=ACT.find(x=>x[0]===a);ADM.confirmR({title:A[1],desc:A[3],danger:a!=='warn',ok:A[1],reasons:['커뮤니티 기준 위반','보험 광고 규정 위반','반복 위반','권리자 요청']},rs=>ADM.act(`신고 조치: ${A[1]}`,()=>{r.st='actioned';r.action=a;r.hist.push({t:Date.now(),x:A[1]+' · '+rs});if(a==='suspend'){const u=ADM.S.users.find(x=>x.id===r.uid);if(u)u.st='suspended'}},{target:uN(r.uid),reason:rs}))},
+  dis(id){const r=ADM.S.reports.find(x=>x.id===id);ADM.confirmR({title:'신고 기각',ok:'기각',reasons:['위반 아님','중복 신고','정보 부족']},rs=>ADM.act('신고 기각',()=>{r.st='dismissed';r.hist.push({t:Date.now(),x:'기각 · '+rs})},{target:uN(r.uid),reason:rs}))}}});})();
+
+</script>
+<script data-module="tickets">
+/* 모듈: 1:1 문의 */
+(()=>{const ST={new:['새 문의','r'],wait:['회원 답변 대기','o'],done:['완료','g']};
+const MAC=[['결제·환불 안내','안녕하세요, Linkcard입니다. 결제 후 7일 이내이고 사용 이력이 없으면 전액 환불돼요. 관리 > 플랜에서 환불 요청을 남겨 주세요.'],['심의 진행 안내','소속사 준법감시 담당자가 검토 중이에요. 보통 1~2영업일 걸리고, 결과는 알림으로 알려드려요.'],['도메인 연결 방법','관리 > 페이지 설정 > 커스텀 도메인에서 CNAME 값을 복사해 도메인 업체에 등록해 주세요. 반영까지 최대 24시간 걸려요.'],['로그인 문제','로그인 화면의 \"비밀번호 찾기\"로 재설정 메일을 받아 주세요. 메일이 안 오면 스팸함도 확인해 주세요.']];
+const uN=id=>((ADM.S.users||[]).find(u=>u.id===id)||{}).name||'회원';
+ADM.mod({id:'tickets',name:'1:1 문의',short:'문의',icon:'support_agent',group:'처리함',nav:1,roles:['cs'],
+ seed(s){const Q=[['결제','환불하고 싶어요','실수로 PRO를 결제했어요.'],['심의','승인이 너무 늦어요','3일째 검토 중이에요.'],['기능','명함 QR이 안 열려요','인쇄한 QR을 찍으면 오류가 나요.'],['도메인','내 도메인 연결은 어떻게 하나요?',''],['계정','로그인이 안 돼요','비밀번호를 바꿨는데도 안 돼요.'],['기능','팀원 초대 메일이 안 가요',''],['제안','카카오 알림톡 연동 해 주세요','']];
+  s.tickets=Q.map(([c,sub,m],i)=>{const u=pick(s.users);return {id:uid(),uid:u.id,cat:c,sub,msg:m||sub,t:NOW-rint(1,72)*36e5,st:i<4?'new':i<6?'wait':'done',th:[{by:'u',t:NOW-rint(1,72)*36e5,x:m||sub}]}})},
+ badge(){return ADM.S.tickets.filter(t=>t.st==='new').length},
+ todo(){return [{l:'새 1:1 문의',s:'첫 답변 목표 4시간',n:ADM.S.tickets.filter(t=>t.st==='new').length,ic:'support_agent',bg:'#EAF1FE',fg:'#2F6BEA'}]},
+ search(q){return ADM.S.tickets.filter(t=>(t.sub+uN(t.uid)).toLowerCase().includes(q)).map(t=>({id:t.id,t:t.sub,s:uN(t.uid)}))},
+ view(){return `<div class="card">${ADM.list('tickets',{mod:'tickets',rows:[...ADM.S.tickets].sort((a,b)=>b.t-a.t),ph:'제목·회원',filters:[{k:'open',l:'처리 중',fn:t=>t.st!=='done'},{k:'new',l:'새 문의',fn:t=>t.st==='new'},{k:'done',l:'완료',fn:t=>t.st==='done'}],text:t=>t.sub+uN(t.uid)+t.cat,
+  cols:[{k:'sub',l:'제목',v:t=>t.sub,r:t=>`<b>${esc(t.sub)}</b><br><small class="note">${esc(t.cat)}</small>`},{k:'u',l:'회원',r:t=>esc(uN(t.uid))},{k:'st',l:'상태',v:t=>t.st,r:t=>`<span class="tag ${ST[t.st][1]}">${ST[t.st][0]}</span>`},{k:'t',l:'접수',v:t=>t.t,r:t=>ago(t.t)}],
+  card:t=>({lead:av(uN(t.uid)),t:esc(t.sub),s:`${esc(uN(t.uid))} · ${esc(t.cat)}`,m:`<span class="tag ${ST[t.st][1]}">${ST[t.st][0]}</span>`,r:`<small class="note">${ago(t.t)}</small>`})})}</div>`},
+ detail(id){const t=ADM.S.tickets.find(x=>x.id===id);if(!t)return null;return {head:av(uN(t.uid)),title:t.sub,tag:`<span class="tag ${ST[t.st][1]}">${ST[t.st][0]}</span>`,body:`
+  <div class="note"><a href="#" data-open="users" data-id="${t.uid}">${esc(uN(t.uid))}</a> · ${esc(t.cat)} · ${fT(t.t)}</div>
+  <div style="display:flex;flex-direction:column;gap:8px">${t.th.map(m=>`<div style="align-self:${m.by==='u'?'flex-start':'flex-end'};max-width:85%;background:${m.by==='u'?'#F3F5F8':'#111'};color:${m.by==='u'?'inherit':'#fff'};border-radius:16px;padding:10px 14px;font-size:13px;line-height:1.5">${esc(m.x)}<br><small style="opacity:.6">${fT(m.t)}</small></div>`).join('')}</div>
+  <div class="sec"><h4>답변 템플릿</h4><div class="chips" style="flex-wrap:wrap">${MAC.map((m,i)=>`<button class="chip" data-a="tickets.mac" data-id="${i}">${esc(m[0])}</button>`).join('')}</div></div>
+  <textarea class="in" id="rep" rows="4" placeholder="답변 쓰기"></textarea>`,
+  foot:`${t.st!=='done'?`<button class="btn" data-a="tickets.close" data-id="${t.id}">답변 없이 완료</button>`:''}<span class="sp"></span><button class="btn k" data-a="tickets.send" data-id="${t.id}">${ic('send')} 답변 보내기</button>`}},
+ act:{mac(i){const el=$('#rep');el.value=MAC[+i][1];el.focus()},
+  send(id){const v=$('#rep').value.trim();if(!v)return ADM.toast('답변을 입력해 주세요');const t=ADM.S.tickets.find(x=>x.id===id);ADM.act('문의 답변',()=>{t.th.push({by:'a',t:Date.now(),x:v});t.st='wait'},{target:uN(t.uid),noUndo:1,msg:'답변을 보냈어요 (메일·알림 모의)'})},
+  close(id){const t=ADM.S.tickets.find(x=>x.id===id);ADM.act('문의 완료 처리',()=>t.st='done',{target:uN(t.uid)})}}});})();
+
+</script>
+<script data-module="notice">
+/* 모듈: 공지·발송 */
+(()=>{const AUD=[['all','전체 회원'],['paid','유료 회원'],['free','무료 회원'],['ins','보험업 회원'],['trial','체험 중 회원'],['org','특정 조직']];const CH=[['banner','앱 상단 배너'],['email','이메일'],['kakao','알림톡'],['push','앱 푸시']];
+const cnt=(a,org)=>{const u=ADM.S.users.filter(x=>x.st==='active');return a==='all'?u.length:a==='paid'?u.filter(x=>x.plan!=='free').length:a==='free'?u.filter(x=>x.plan==='free').length:a==='ins'?u.filter(x=>x.ind==='보험').length:a==='trial'?u.filter(x=>x.trial).length:u.filter(x=>x.org===org).length};
+ADM.mod({id:'notice',name:'공지·발송',short:'공지',icon:'campaign',group:'소통',nav:1,
+ seed(s){s.notices=[{id:uid(),title:'12월 정기 점검 안내',body:'12/12(목) 02:00~04:00 서비스 점검이 있어요.',aud:'all',ch:['banner','email'],st:'scheduled',at:NOW+6*DAY,n:0},{id:uid(),title:'보험 광고 심의 기능 업데이트',body:'심의 요청 시 자동 점검 결과를 미리 볼 수 있어요.',aud:'ins',ch:['banner','kakao'],st:'sent',at:NOW-4*DAY,n:38,open:71},{id:uid(),title:'TEAM 플랜 출시',body:'지점·GA 단위로 명함을 관리하세요.',aud:'paid',ch:['email'],st:'sent',at:NOW-20*DAY,n:27,open:58}];s.draft={title:'',body:'',aud:'all',org:'',ch:['banner'],at:''}},
+ todo(){return [{l:'예약된 공지',s:'발송 전 내용 확인',n:ADM.S.notices.filter(n=>n.st==='scheduled'&&n.at-Date.now()<2*DAY).length,ic:'schedule_send'}]},
+ view(){const S=ADM.S;const d=S.draft;const n=cnt(d.aud,d.org);return `<div class="grid g21"><div class="card"><h3>새 공지 쓰기</h3>
+  <label class="fl"><span>제목</span><input class="in" data-i="notice.f" data-k="title" value="${esc(d.title)}" placeholder="예: 연말 정기 점검 안내"></label>
+  <label class="fl"><span>내용</span><textarea class="in" rows="4" data-i="notice.f" data-k="body" placeholder="회원에게 보일 문장">${esc(d.body)}</textarea></label>
+  <div class="grid g2"><label class="fl"><span>받는 사람</span><select class="in" data-c="notice.f" data-k="aud">${AUD.map(([k,l])=>`<option value="${k}" ${d.aud===k?'selected':''}>${l}</option>`).join('')}</select></label>${d.aud==='org'?`<label class="fl"><span>조직</span><select class="in" data-c="notice.f" data-k="org"><option value="">선택</option>${S.orgs.map(o=>`<option value="${o.id}" ${d.org===o.id?'selected':''}>${esc(o.name)}</option>`).join('')}</select></label>`:`<label class="fl"><span>예약 발송 (비우면 즉시)</span><input class="in" type="datetime-local" data-c="notice.f" data-k="at" value="${esc(d.at)}"></label>`}</div>
+  <div class="fl"><span>보낼 곳</span><div class="chips" style="flex-wrap:wrap">${CH.map(([k,l])=>`<button class="chip ${d.ch.includes(k)?'on':''}" data-a="notice.ch" data-id="${k}">${l}</button>`).join('')}</div></div>
+  <div class="row"><span class="note">받는 회원 <b>${n}명</b>${d.ch.includes('kakao')?' · 알림톡은 수신 동의 회원만':''}</span><span class="sp"></span><button class="btn k" data-a="notice.send">${ic('send')} ${d.at?'예약하기':'보내기'}</button></div></div>
+  <div class="card"><h3>미리보기</h3><div style="background:#111;color:#fff;border-radius:14px;padding:12px 14px;font-size:13px">${ic('campaign',16)} <b id="npt">${esc(d.title||'제목')}</b><br><span id="npb" style="opacity:.8">${esc(d.body||'내용이 여기에 보여요')}</span></div><p class="note" style="margin-top:10px">앱 상단 배너는 회원 편집기 맨 위에 7일간 보여요.</p></div></div>
+  <div class="card"><h3>발송 기록</h3>${ADM.list('notices',{mod:'notice',rows:S.notices,ph:'제목',text:x=>x.title,cols:[{k:'title',l:'제목',r:x=>`<b>${esc(x.title)}</b>`},{k:'aud',l:'대상',r:x=>(AUD.find(a=>a[0]===x.aud)||[])[1]},{k:'ch',l:'채널',r:x=>x.ch.map(c=>`<span class="tag">${(CH.find(z=>z[0]===c)||[])[1]}</span>`).join(' ')},{k:'st',l:'상태',r:x=>x.st==='sent'?`<span class="tag g">발송 ${x.n}명</span>${x.open?` <small class="note">열람 ${x.open}%</small>`:''}`:'<span class="tag b">예약</span>'},{k:'at',l:'일시',v:x=>x.at,r:x=>fT(x.at)}],
+  card:x=>({t:esc(x.title),s:`${(AUD.find(a=>a[0]===x.aud)||[])[1]} · ${fT(x.at)}`,m:x.st==='sent'?`<span class="tag g">발송 ${x.n}명</span>`:'<span class="tag b">예약</span>'})})}</div>`},
+ detail(id){const x=ADM.S.notices.find(n=>n.id===id);if(!x)return null;return {title:x.title,body:`<p>${esc(x.body)}</p><dl class="kv"><dt>대상</dt><dd>${(AUD.find(a=>a[0]===x.aud)||[])[1]}</dd><dt>채널</dt><dd>${x.ch.map(c=>(CH.find(z=>z[0]===c)||[])[1]).join(', ')}</dd><dt>${x.st==='sent'?'발송':'예약'}</dt><dd>${fT(x.at)}</dd></dl>`,foot:x.st==='scheduled'?`<button class="btn r" data-a="notice.cancel" data-id="${x.id}">예약 취소</button>`:''}},
+ inp:{f(v,t){ADM.S.draft[t.dataset.k]=v;ADM.save();if(t.tagName==='SELECT'||t.type==='datetime-local')ADM.render();else{const e=$(t.dataset.k==='title'?'#npt':'#npb');if(e)e.textContent=v||(t.dataset.k==='title'?'제목':'내용이 여기에 보여요')}}},
+ act:{ch(k){const d=ADM.S.draft;d.ch=d.ch.includes(k)?d.ch.filter(x=>x!==k):[...d.ch,k];ADM.save();ADM.render()},
+  send(){const S=ADM.S,d=S.draft;if(!d.title||!d.body)return ADM.toast('제목과 내용을 입력해 주세요');if(!d.ch.length)return ADM.toast('보낼 곳을 골라 주세요');const n=cnt(d.aud,d.org);const at=d.at?new Date(d.at).getTime():Date.now();
+   ADM.confirmR({title:d.at?'예약 발송':'지금 발송',desc:`${n}명에게 ${d.ch.map(c=>(CH.find(z=>z[0]===c)||[])[1]).join(', ')}(으)로 보내요. 보낸 뒤에는 되돌릴 수 없어요 (모의 발송).`,need:false,ok:d.at?'예약':'보내기'},()=>{ADM.act(d.at?'공지 예약':'공지 발송',()=>{S.notices.unshift({id:uid(),title:d.title,body:d.body,aud:d.aud,ch:d.ch.slice(),st:d.at?'scheduled':'sent',at,n:d.at?0:n});S.draft={title:'',body:'',aud:'all',org:'',ch:['banner'],at:''}},{target:d.title,noUndo:!d.at})})},
+  cancel(id){ADM.act('공지 예약 취소',()=>ADM.S.notices=ADM.S.notices.filter(n=>n.id!==id),{});ADM.closeDrawer()}}});})();
+
+</script>
+<script data-module="stats">
+/* 모듈: 가입·전환 통계 */
+ADM.mod({id:'stats',name:'통계',short:'통계',icon:'monitoring',group:'분석',nav:1,roles:['fin'],title:'가입·전환 통계',
+ view(){const S=ADM.S;const us=S.users;const U=ADM.U;U.sp=U.sp||30;const from=Date.now()-U.sp*DAY;const inP=us.filter(u=>u.joined>=from);
+  const st=[['가입',u=>1],['첫 페이지 만듦',u=>u.pages>0],['페이지 공개',u=>u.pub>0],['방문 10회 이상',u=>u.views>=10],['유료 전환',u=>u.plan!=='free']];let pool=inP;const f=st.map(([l,fn])=>{pool=pool.filter(fn);return [l,pool.length]});
+  const days=Math.min(U.sp,30);const daily=[...Array(days)].map((_,i)=>{const a=Date.now()-(days-i)*DAY;return us.filter(u=>u.joined>=a&&u.joined<a+DAY).length});
+  const src={};inP.forEach(u=>src[u.src]=(src[u.src]||0)+1);
+  const coh=[...Array(6)].map((_,i)=>{const a=Date.now()-(6-i)*30*DAY,b=a+30*DAY;const c=us.filter(u=>u.joined>=a&&u.joined<b);const ret=[...Array(6-i)].map((_,m)=>c.length?Math.max(5,Math.round(100*(.78-.03*i)*Math.pow(.86,m)+((c.length*7+m*13)%9)-4)):0);return {l:`${new Date(a).getMonth()+1}월`,n:c.length,ret}});
+  const P=S.prices;const paid=us.filter(u=>u.plan!=='free'&&u.st==='active');const mrr=paid.reduce((a,u)=>a+P[u.plan],0);const churn=us.filter(u=>u.st==='left').length;
+  return `<div class="row"><div class="chips">${[[7,'7일'],[30,'30일'],[90,'90일'],[365,'1년']].map(([d,l])=>`<button class="chip ${U.sp===d?'on':''}" data-a="stats.p" data-id="${d}">${l}</button>`).join('')}</div><span class="sp"></span><button class="btn s" data-a="stats.csv">${ic('download')} CSV 복사</button></div>
+  <div class="grid g4">${[['MRR',won(mrr),'payments'],['ARPPU',won(paid.length?mrr/paid.length:0),'person'],['기간 내 가입',inP.length+'명','person_add'],['누적 탈퇴',churn+'명','person_remove']].map(([l,v,i])=>`<div class="kpi"><span class="l">${ic(i,16)}${l}</span><span class="v">${v}</span></div>`).join('')}</div>
+  <div class="grid g2"><div class="card"><h3>가입 퍼널 <small>최근 ${U.sp}일 가입자 기준</small></h3>${ADM.bars(f.map(([l,v],i)=>({l,v,s:`${v}명${i?` · ${f[0][1]?Math.round(v/f[0][1]*100):0}%`:''}`,c:['#111','#2F6BEA','#4681F5','#7AA7FF','#6A47DD'][i]})))}<p class="note" style="margin-top:12px">가장 많이 빠지는 단계: <b>${(()=>{let w=1,mx=0;for(let i=1;i<f.length;i++){const d=f[i-1][1]?1-f[i][1]/f[i-1][1]:0;if(d>mx){mx=d;w=i}}return `${f[w-1][0]} → ${f[w][0]} (${Math.round(mx*100)}% 이탈)`})()}</b></p></div>
+  <div class="card"><h3>일별 가입 <small>최근 ${days}일</small></h3>${ADM.spark(daily,{h:180,labels:daily.map((_,i)=>i===0||i===days-1||i===Math.floor(days/2)?`${new Date(Date.now()-(days-i)*DAY).getMonth()+1}/${new Date(Date.now()-(days-i)*DAY).getDate()}`:'')})}</div></div>
+  <div class="grid g2"><div class="card"><h3>가입 경로</h3>${ADM.bars(Object.entries(src).sort((a,b)=>b[1]-a[1]).map(([l,v])=>({l,v,s:v+'명'})))||'<p class="note">기간 내 가입이 없어요.</p>'}</div>
+  <div class="card"><h3>월별 잔존율 <small>가입 월 기준, 다음 달 이후 접속 비율 · 샘플</small></h3><div style="overflow-x:auto"><table class="heat" style="border-collapse:separate;border-spacing:3px;width:100%"><tr><th></th><th class="note">가입</th>${[1,2,3,4,5,6].map(m=>`<th class="note">${m}개월</th>`).join('')}</tr>${coh.map(c=>`<tr><td><b>${c.l}</b></td><td>${c.n}</td>${[0,1,2,3,4,5].map(m=>m<c.ret.length?`<td style="background:rgba(70,129,245,${c.ret[m]/100*.9+.05});color:${c.ret[m]>55?'#fff':'#111'}">${c.ret[m]}%</td>`:'<td></td>').join('')}</tr>`).join('')}</table></div></div></div>
+  <div class="card"><h3>조직별 현황</h3>${ADM.bars(S.orgs.map(o=>{const n=us.filter(u=>u.org===o.id&&u.st!=='left').length;return {l:o.name,v:n,s:`${n}명 · 공개 페이지 ${us.filter(u=>u.org===o.id).reduce((a,u)=>a+u.pub,0)}개`,c:'#6A47DD'}}))}</div>`},
+ act:{p(d){ADM.U.sp=+d;ADM.render()},csv(){const us=ADM.S.users;const t='가입일,이름,플랜,경로,업종,페이지,공개,방문\n'+us.map(u=>[fD(u.joined),u.name,u.plan,u.src,u.ind,u.pages,u.pub,u.views].join(',')).join('\n');navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>ADM.toast('통계 원자료를 CSV로 복사했어요'),()=>ADM.toast('복사가 막혀 있어요'))}}});
+
+</script>
+<script data-module="audit">
+/* 모듈: 감사 기록 */
+ADM.mod({id:'audit',name:'감사 기록',short:'기록',icon:'history',group:'분석',nav:1,roles:['review','cs','fin'],
+ seed(s){const A=[['광고 심의 승인','김하나','과장 표현 없음'],['환불 승인','','중복 결제'],['계정 정지','','스팸·사기 의심'],['플랜 변경 FREE → PRO',''],['공지 발송','보험 광고 심의 기능 업데이트']];A.forEach((a,i)=>s.audit.push({id:uid(),t:NOW-(i+1)*7*36e5,who:pick(['최고 관리자','심의 담당자','CS 담당']),act:a[0],target:a[1]||pick(s.users).name,reason:a[2]||''}))},
+ view(){return `<div class="card">${ADM.list('audit',{mod:'audit',rows:ADM.S.audit,ph:'작업·대상·사유',filters:[{k:'all',l:'전체',fn:()=>1},{k:'d',l:'오늘',fn:a=>a.t>Date.now()-DAY},{k:'risk',l:'정지·환불·반려',fn:a=>/정지|환불|반려|취소|비공개/.test(a.act)},{k:'imp',l:'대리 보기',fn:a=>a.act.includes('대리 보기')}],text:a=>a.act+a.target+a.reason+a.who,
+  cols:[{k:'t',l:'일시',v:a=>a.t,r:a=>fT(a.t),w:'110px'},{k:'who',l:'처리자',r:a=>esc(a.who)},{k:'act',l:'작업',r:a=>`<b>${esc(a.act)}</b>`},{k:'tg',l:'대상',r:a=>esc(a.target||'—')},{k:'rs',l:'사유',r:a=>`<span class="note">${esc(a.reason||'—')}</span>`}],
+  card:a=>({t:esc(a.act),s:`${esc(a.who)} · ${esc(a.target||'')}${a.reason?' · '+esc(a.reason):''}`,r:`<small class="note">${fT(a.t)}</small>`})})}</div><p class="note">감사 기록은 누구도 고치거나 지울 수 없어요. 실제 서비스에서는 서버에 따로 보관(최소 1년)해요.</p>`},
+ detail(id){const a=ADM.S.audit.find(x=>x.id===id);if(!a)return null;return {title:a.act,body:`<dl class="kv"><dt>일시</dt><dd>${fT(a.t)}</dd><dt>처리자</dt><dd>${esc(a.who)}</dd><dt>대상</dt><dd>${esc(a.target||'—')}</dd><dt>사유</dt><dd>${esc(a.reason||'—')}</dd></dl>`}}});
+
+</script>
+<script data-module="settings">
+/* 모듈: 설정 (모듈 켜고 끄기 · 역할 · 요금 · 심의 규칙 · 데이터) */
+(()=>{const OPS=[['성권','owner','방금'],['준법감시 박○○','review','2시간 전'],['CS 김○○','cs','어제'],['재무 이○○','fin','3일 전']];
+ADM.mod({id:'settings',name:'설정',short:'설정',icon:'settings',group:'분석',nav:1,
+ view(){const S=ADM.S;const M=ADM.MODS;const opt=ADM.ORDER.filter(id=>!['home','settings'].includes(id));
+  return `<div class="card"><h3>기능 모듈 <small>${opt.filter(ADM.modOn).length}/${opt.length} 켜짐</small></h3><p class="note" style="margin-top:-6px">메뉴마다 독립 모듈이에요. 끄면 메뉴·할 일·검색에서 빠지고, 데이터는 남아 있어 다시 켜면 그대로 돌아와요.</p>
+  ${opt.map(id=>`<div class="row" style="padding:10px 0;border-top:1px solid #F0F2F5"><span class="av" style="background:#F0F2F5;color:#3F4752">${ic(M[id].icon,18)}</span><span style="flex:1"><b>${esc(M[id].name)}</b><br><small class="note">볼 수 있는 역할: 최고 관리자${(M[id].roles||[]).map(r=>', '+ADM.ROLES[r].n).join('')}</small></span><button class="sw ${ADM.modOn(id)?'on':''}" role="switch" aria-checked="${ADM.modOn(id)}" aria-label="${esc(M[id].name)} 켜기" data-a="settings.mod" data-id="${id}"><i></i></button></div>`).join('')}</div>
+  <div class="grid g2"><div class="card"><h3>역할로 미리 보기</h3><p class="note" style="margin-top:-6px">담당자에게 보일 메뉴만 남겨서 확인해요. 실제 권한은 서버에서 막아야 해요.</p>${Object.entries(ADM.ROLES).map(([k,r])=>`<button class="todo" style="margin-bottom:6px;${S.role===k?'outline:2px solid #111':''}" data-a="settings.role" data-id="${k}"><span class="ti" style="background:${S.role===k?'#111':'#EEF1F4'};color:${S.role===k?'#fff':'#3F4752'}">${ic(S.role===k?'check':'badge')}</span><b>${r.n}<small class="note" style="display:block;font-weight:400">${r.d}</small></b></button>`).join('')}</div>
+  <div class="card"><h3>운영자 계정</h3>${OPS.map(([n,r,l])=>`<div class="who" style="padding:8px 0">${av(n)}<span><b>${esc(n)}</b><small>${ADM.ROLES[r].n} · 최근 접속 ${l}</small></span></div>`).join('')}<p class="note">운영자 로그인은 2단계 인증을 필수로 두는 걸 권장해요 (서버 필요).</p></div></div>
+  <div class="grid g2"><div class="card"><h3>요금제 가격</h3>${[['pro','SOLO PRO'],['team','TEAM (1인당)']].map(([k,l])=>`<label class="fl"><span>${l} 월 요금</span><input class="in" type="number" step="100" value="${S.prices[k]}" data-c="settings.price" data-k="${k}"></label>`).join('')}<p class="note">바꾸면 홈·통계의 MRR 계산에 바로 반영돼요. 기존 구독자 가격은 그대로 두는 게 일반적이에요.</p></div>
+  <div class="card"><h3>광고 심의 규칙</h3><label class="fl"><span>공통 금지어 (쉼표로 구분)</span><textarea class="in" rows="2" data-c="settings.rule" data-k="banned">${esc(S.rules.banned.join(', '))}</textarea></label><label class="fl"><span>필수 고지 문구 (쉼표로 구분)</span><textarea class="in" rows="2" data-c="settings.rule" data-k="req">${esc(S.rules.req.join(', '))}</textarea></label><label class="fl"><span>심의필 기본 유효기간(일)</span><input class="in" type="number" value="${S.rules.validDays}" data-c="settings.rule" data-k="validDays"></label></div></div>
+  <div class="card"><h3>편집기 데이터 불러오기</h3><p class="note" style="margin-top:-6px">편집기와 관리자 페이지는 서로 다른 주소에서 열려 저장소를 공유하지 못해요. 편집기 데이터(JSON)를 붙여 넣으면 그 안의 <b>승인 대기 버전은 심의함</b>으로, <b>주문·환불 요청은 결제</b>로 들어와요.</p>
+  <textarea class="in" id="imp" rows="4" placeholder='편집기에서 복사한 JSON ({"pages":[...]} 형태)'></textarea><div class="row" style="margin-top:8px"><button class="btn k" data-a="settings.imp">${ic('upload')} 불러오기</button><span class="note">편집기 브라우저 콘솔에서 <code>copy(localStorage.getItem('linkcard-studio-v2'))</code> 실행 후 붙여 넣기</span></div></div>
+  <div class="card"><h3>데이터</h3><div class="row"><button class="btn" data-a="settings.exp">${ic('content_copy')} 전체 JSON 복사</button><span class="sp"></span><button class="btn r" data-a="settings.reset">${ic('restart_alt')} 샘플로 초기화</button></div><p class="note">지금은 이 브라우저에만 저장돼요(localStorage). 회원·결제는 모두 샘플이에요.</p></div>`},
+ inp:{price(v,t){ADM.act(`요금 변경 ${t.dataset.k.toUpperCase()} → ${won(+v)}`,()=>ADM.S.prices[t.dataset.k]=+v||0,{})},
+  rule(v,t){const k=t.dataset.k;ADM.act('심의 규칙 수정',()=>ADM.S.rules[k]=k==='validDays'?(+v||365):v.split(',').map(s=>s.trim()).filter(Boolean),{})}},
+ act:{mod(id){const S=ADM.S;const on=ADM.modOn(id);ADM.act(`${ADM.MODS[id].name} 모듈 ${on?'끄기':'켜기'}`,()=>S.mods[id]=!on,{})},
+  role(k){ADM.S.role=k;ADM.audit('역할 미리보기 전환',ADM.ROLES[k].n);ADM.save();ADM.render();ADM.toast(`${ADM.ROLES[k].n} 화면으로 바꿨어요`)},
+  exp(){navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(ADM.S)).then(()=>ADM.toast('전체 데이터를 복사했어요'),()=>ADM.toast('복사가 막혀 있어요'))},
+  reset(){ADM.confirmR({title:'샘플로 초기화',desc:'지금까지의 처리 내용이 모두 사라지고 처음 샘플로 돌아가요.',danger:1,need:false,ok:'초기화'},()=>{localStorage.removeItem(ADM.KEY);ADM.S=ADM.seed();ADM.save();ADM.go('home');ADM.toast('샘플 데이터로 되돌렸어요')})},
+  imp(){let d;try{d=JSON.parse($('#imp').value)}catch(e){return ADM.toast('JSON 형식이 아니에요')}if(!d||!Array.isArray(d.pages))return ADM.toast('편집기 데이터(pages)가 없어요');
+   const S=ADM.S;const prof=(d.pages[0]&&d.pages[0].blocks||[]).find(b=>b.t==='profile')||{};const name=(d.team&&d.team.members&&d.team.members[0]&&d.team.members[0].name)||prof.name||'편집기 회원';
+   let u=S.users.find(x=>x.name===name);if(!u){u={id:uid(),name,email:'editor@example.com',phone:'',org:'o1',plan:d.plan||'pro',st:'active',joined:Date.now(),last:Date.now(),pages:d.pages.length,pub:d.pages.filter(p=>p.pub).length,views:(d.events||[]).length,src:'편집기 연결',ind:'보험',trial:false,memo:[],tags:['편집기 연결']};S.users.unshift(u)}
+   let nr=0,np=0;const txt=b=>['bio','text','label','title','desc','name','role'].map(k=>b[k]).filter(x=>typeof x==='string'&&x).join(' · ');
+   d.pages.forEach(p=>(p.versions||[]).filter(v=>v.st==='pending').forEach(v=>{const bl=(v.data&&v.data.blocks)||p.blocks||[];S.reviews.unshift({id:uid(),uid:u.id,org:u.org,page:p.title||'페이지',ver:v.label||'새 버전',t:v.t||Date.now(),changes:bl.filter(b=>txt(b)).slice(0,8).map(b=>({lab:b.t,b:'',a:txt(b)})),disc:0,st:'pending',hist:[{t:Date.now(),x:'편집기에서 불러옴'}],src:'editor'});nr++}));
+   (d.orders||[]).forEach(o=>{S.pays.unshift({id:uid(),no:o.no||('E'+uid()),uid:u.id,t:o.t||Date.now(),item:o.title||'판매',amount:o.amount||0,method:o.method==='card'?'카드':o.method||'카드',st:o.st==='refreq'?'refreq':o.st==='refunded'?'refunded':'paid',rr:o.st==='refreq'?'구매자 요청':'',rt:Date.now()});np++});
+   ADM.act('편집기 데이터 불러오기',()=>{},{target:name,noUndo:1,msg:`심의 ${nr}건 · 결제 ${np}건을 불러왔어요`});$('#imp')&&($('#imp').value='')}}});})();
+
+</script>
+<script>
+(function(){let s=null;try{s=JSON.parse(localStorage.getItem(ADM.KEY)||'null')}catch(e){}
+if(!s||s.v!==1)s=ADM.seed();ADM.S=s;ADM.save();ADM.render();})();
+</script></body></html>
