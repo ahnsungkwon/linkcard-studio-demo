@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Linkcard Studio 편집기</title>
+<title>버찌 Buzzi · 편집기</title>
+<meta name="description" content="내 모든 링크와 취향이 맺히는 곳, 버찌">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@500;700&family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700&family=Black+Han+Sans&family=Jua&family=Nanum+Pen+Script&family=Do+Hyeon&family=Gothic+A1:wght@400;700&family=Gowun+Batang&family=Gaegu&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 실무용 SaaS 편집기. 차분하고 정확하게.
-   IDEA: 리틀리식 편집기 구조(아코디언 블록 카드 + 실시간 폰 미리보기 + 검정 하단 탭바)를 Linkcard 브랜드로.
+   IDEA: 리틀리식 편집기 구조(아코디언 블록 카드 + 실시간 폰 미리보기 + 검정 하단 탭바)를 버찌(Buzzi) 브랜드로.
    PICTURE: 오른쪽 폰 프레임 미리보기가 곧 결과물.
    COLOUR/TYPE: 배경 #E7ECEF, 흰 카드, 검정 탭바·버튼, 포인트 블루 #4681F5. Noto Sans KR.
    LAYOUT: 편집 열 + 고정 미리보기, 600px 이하에서는 편집 열만, 미리보기는 플로팅 버튼. */
@@ -554,7 +555,7 @@ body{overflow:hidden}
 </style>
 </head>
 <body>
-<div id="app"><p style="padding:40px;text-align:center">Linkcard Studio 편집기를 불러오는 중입니다…</p></div>
+<div id="app"><p style="padding:40px;text-align:center">버찌 편집기를 불러오는 중입니다…</p></div>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
 {
@@ -568,7 +569,7 @@ const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const fmtT=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const parseD=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const safeUrl=u=>{u=String(u||'').trim();if(!u)return '#';if(/^(https?:|tel:|mailto:|sms:)/i.test(u))return u;if(/^[\w.-]+\.[a-z]{2,}/i.test(u))return 'https://'+u;return '#'};
-const DOMAIN='linkcard.studio';
+const DOMAIN='buzzi.kr';
 const P=d=>`<svg class="i" viewBox="0 0 24 24">${d}</svg>`;
 const I={
  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
@@ -812,7 +813,7 @@ function seedEvents(pid,blocks,scale=1){const ev=[];const now=Date.now();const s
 let S=loadS();
 if(S&&S.pages)S.pages.forEach(p=>{const d=p.design;if(d&&d.theme==='sky'&&d.bg&&d.bg.c2==='#A9C6FF')d.bg.c2='#2F6BE0'});
 if(!S||!S.pages||!S.pages.length){
- const p=newPage('hana','김하나 보험설계사','card','insurance');const p2=newPage('kyungmi-shop','보험 상식 자료실','shop','general');const p3=newPage('seminar-0115','1월 고객 세미나 초대장','invite','insurance');
+ const p=newPage('hana','김하나 보험설계사','card','insurance');const p2=newPage('hana-shop','보험 상식 자료실','shop','general');const p3=newPage('seminar-0115','1월 고객 세미나 초대장','invite','insurance');
  S={pages:[p,p2,p3],cur:p.id,events:[...seedEvents(p.id,p.blocks),...seedEvents(p2.id,p2.blocks,.4),...seedEvents(p3.id,p3.blocks,.25)],
   inq:[{id:uid(),pid:p.id,t:Date.now()-36e5*5,ty:'상담신청',name:'김*수',phone:'010-****-1234',topic:'보장 분석',msg:'어떤 상담이 필요하세요? 보장 분석 / 연락받기 편한 시간은? 저녁',st:'new',s:1},
    {id:uid(),pid:p.id,t:Date.now()-864e5*2,ty:'상담예약',name:'이*영',phone:'010-****-5678',topic:'',slot:ymd(new Date(Date.now()+864e5*3))+' 14:00',msg:'',st:'ing',s:1},
@@ -927,7 +928,7 @@ const bgi=u=>u?` style="background-image:url(${esc(u)})"`:'';
  }return ''}
 function renderLP(p,data,mode){{const hd=hookFirst('lpData',p,data,mode);if(hd)data=hd}const d=data.design,set=data.set;const blocks=data.blocks.filter(b=>vis(b)&&!lockReason(p,b.t));const bgm=blocks.find(b=>b.t==='music'&&b.bgm&&b.audio);
  const ctaHtml=()=>{const c=set.cta;if(!c||c.t==='none')return '';let href='#';if(c.t==='phone')href='tel:'+String(c.v).replace(/[^\d+]/g,'');else if(c.t==='inquiry')href='#lp-form';else href=safeUrl(c.v);return `<div class="cta"><a class="lb" href="${esc(href)}" ${c.t==='inquiry'?'data-goform':'target="_blank" rel="noopener"'} data-bid="cta">${esc(c.label)}</a></div>`};
- const ap=p.ap;const foot=`<div class="lpfoot">${ap.ga&&ap.no?`${esc(ap.ga)} 심의필 ${esc(ap.no)}${ap.valid?` (유효기간 ~${esc(ap.valid)})`:''}<br>`:''}${d.logo?`Made with <b>Linkcard Studio</b>`:''}</div>`;
+ const ap=p.ap;const foot=`<div class="lpfoot">${ap.ga&&ap.no?`${esc(ap.ga)} 심의필 ${esc(ap.no)}${ap.valid?` (유효기간 ~${esc(ap.valid)})`:''}<br>`:''}${d.logo?`Made with <b>버찌</b>`:''}</div>`;
  return `<div class="lp ${mode==='pub'?'pub':''} ${hookS('lpCls',p,d,mode)} ${d.btn.scope==='part'?'part':''} ${d.btn.fx&&d.btn.fx!=='none'?'fxa-'+d.btn.fx:''}" style="${lpVars(d)}">${(d.stk||[]).map((k,i)=>{const h=stkSvg(d,k);return h?`<span class="stkr s${i}" aria-hidden="true">${h}</span>`:''}).join('')}${(d.topm||'icon')==='off'?'':`<div class="lpbar">${['both','share'].includes(d.shr||'both')?`<button class="lpi" data-lpshare aria-label="공유">${ic('ext')}</button>`:'<span></span>'}${d.topm==='name'?`<span class="lpname">@${esc(p.slug)}</span>`:''}${['both','sub'].includes(d.shr||'both')?`<button class="lpi" data-lpsub aria-label="구독">${ic('bell')}</button>`:'<span></span>'}</div>`}${bgm?`<button class="bgm" data-play="${bgm.id}" aria-label="배경음악 재생">${ic('music')}</button>`:''}${d.brandLogo?`<img class="brandlogo" src="${esc(d.brandLogo)}" alt="로고">`:''}${set.search?`<input class="lpsrch" type="search" placeholder="이 페이지에서 찾기" data-lpsearch aria-label="페이지 내 검색">`:''}${hookS('lpTop',p,data,mode)}
  ${blocks.map(b=>`<div class="blkr" data-b="${b.id}" data-txt="${esc(JSON.stringify(b).replace(/"(id|t|on|img|photo|cover|url)":"[^"]*"/g,'').toLowerCase())}">${rBlock(b,p,mode)}</div>`).join('')}${blocks.length?'':`<p style="text-align:center;opacity:.6">아직 블록이 없어요</p>`}${ctaHtml()}${hookS('lpEnd',p,data,mode)}${foot}</div>`}
 
@@ -1044,7 +1045,7 @@ function vDesign(p){const d=p.design;const cr=contrast(d);const b=d.btn;
   <div class="g3" style="margin-bottom:22px">${fl.map(f=>`<button class="fcard ${d.font===f?'on':''}" data-font="${f}"><b style="font-family:'${f}'">안녕하세요!</b><small>${FONTN[f]||f}</small></button>`).join('')||'<p class="note">검색 결과가 없어요.</p>'}</div>${hookS('designFont',p)}</section>
  <section class="dcard"><h2 class="dh ln">상단 메뉴</h2><div class="g3" style="margin-bottom:22px">${[['icon',`<span class="tmprev"><i></i><span style="flex:1"></span><i></i><i></i></span>`],['name',`<span class="tmprev"><em>${esc(p.slug)}</em><i></i><i></i></span>`],['off',`${svgI('<circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/>',16)}숨김`]].map(([k,h])=>`<button class="dtile tm ${topm===k?'on':''}" data-topm="${k}" aria-label="상단 메뉴 ${k==='icon'?'아이콘형':k==='name'?'이름형':'숨김'}">${h}</button>`).join('')}</div></section>
  <section class="dcard"><h2 class="dh ln">공유/구독 버튼</h2><div class="g4" style="margin:0 0 22px">${[['both','공유·구독'],['none','숨김'],['share','공유만'],['sub','구독만']].map(([k,l])=>`<button class="dtile tm ${shr===k?'on':''}" data-shr="${k}">${l}</button>`).join('')}</div></section>
- <section class="dcard"><h2 class="dh ln">로고</h2><div class="g3" style="margin-bottom:14px"><button class="dtile tm ${logo==='lc'?'on':''}" data-logosel="lc"><b style="font-weight:900">Linkcard</b> 로고</button><label class="dtile tm ${logo==='mine'?'on':''}" style="position:relative;cursor:pointer">${d.brandLogo?`<img src="${esc(d.brandLogo)}" alt="" style="height:22px">`:ic('image')} 내 로고<input type="file" accept="image/*" data-brandlogo style="position:absolute;inset:0;opacity:0" aria-label="내 로고 올리기"></label><button class="dtile tm ${logo==='none'?'on':''}" data-logosel="none">로고 삭제</button></div><p class="dnote" style="margin:0 0 20px">Linkcard 로고는 페이지 하단에, 내 로고는 맨 위에 보여요. 소속사 로고는 사용 허락을 받은 경우에만 올리세요.</p></section>${hookS('design',p)}`}
+ <section class="dcard"><h2 class="dh ln">로고</h2><div class="g3" style="margin-bottom:14px"><button class="dtile tm ${logo==='lc'?'on':''}" data-logosel="lc"><b style="font-weight:900">버찌</b> 로고</button><label class="dtile tm ${logo==='mine'?'on':''}" style="position:relative;cursor:pointer">${d.brandLogo?`<img src="${esc(d.brandLogo)}" alt="" style="height:22px">`:ic('image')} 내 로고<input type="file" accept="image/*" data-brandlogo style="position:absolute;inset:0;opacity:0" aria-label="내 로고 올리기"></label><button class="dtile tm ${logo==='none'?'on':''}" data-logosel="none">로고 삭제</button></div><p class="dnote" style="margin:0 0 20px">버찌 로고는 페이지 하단에, 내 로고는 맨 위에 보여요. 소속사 로고는 사용 허락을 받은 경우에만 올리세요.</p></section>${hookS('design',p)}`}
 function recDlg(){const p=page();const d=p.design;modal('추천 디자인',`<p class="note" style="margin-top:0">${esc((USES.find(u=>u[0]===p.use)||[])[1]||'')} · ${p.industry==='insurance'?'보험':'일반'} 업종에 맞춰 골랐어요 (규칙 기반 추천).</p><div class="col" style="gap:8px">${aiRec(p).map(r=>`<div class="tg" style="border:1px solid var(--line);border-radius:12px;padding:8px 12px"><span><b>${r.t.n}</b><br><span class="note">${r.why}</span></span><button class="btn s ${d.theme===r.t.id?'b':''}" data-theme="${r.t.id}" data-close>${d.theme===r.t.id?'적용됨':'적용'}</button></div>`).join('')}</div><h3 style="font-size:15px;margin:18px 0 8px">전체 테마</h3><div class="tpl">${THEMES.map(t=>{const bg=t.bg.type==='grad'?`linear-gradient(160deg,${t.bg.c1},${t.bg.c2})`:t.bg.c1;const r={square:'0',round:'8px',pill:'99px'}[t.btn.shape];return `<button data-theme="${t.id}" data-close class="${d.theme===t.id?'on':''}"><i style="background:${bg};${t.bg.c1==='#FFFFFF'?'box-shadow:inset 0 0 0 1px #E1E6EA':''}"><s style="width:36px;height:36px;border-radius:50%;margin:0 auto 4px;background:${t.ink};opacity:.18"></s><s style="background:${t.btn.fill==='fill'?t.btn.c:'transparent'};border:1.5px solid ${t.btn.c};border-radius:${r}"></s><s style="background:${t.btn.fill==='fill'?t.btn.c:'transparent'};border:1.5px solid ${t.btn.c};border-radius:${r}"></s></i><span>${t.n}</span></button>`}).join('')}</div>`)}
 function hex2rgb(h){h=String(h).replace('#','');if(h.length===3)h=[...h].map(x=>x+x).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)||0)}
 function lum(h){return hex2rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)}
@@ -1105,19 +1106,19 @@ function aiAnswer(q){const p=page();const s=q.replace(/\s/g,'');{const hm=hookFi
  return `이런 걸 도와드릴 수 있어요: 디자인 추천, 방문·클릭 분석, 상품 설명 초안, 상담 문구, 인스타 DM 설정, 승인 준비. 원하는 걸 짧게 적어 주세요.`}
 function aiAsk(q){q=String(q||'').trim();if(!q)return;UI.ai=UI.ai||[];UI.ai.push({r:'u',h:esc(q)});UI.ai.push({r:'a',h:aiAnswer(q)});UI.ai=UI.ai.slice(-12);const st=$('#aib');render();const b=$('#aib');if(b)b.scrollTop=b.scrollHeight}
 function vAI(p){const nm=(()=>{const pf=p.blocks.find(b=>b.t==='profile');const n=pf&&pf.name&&!/[\[\]]/.test(pf.name)?pf.name:'';return n?esc(n)+'님, ':''})();const qs=AIS[UI.tab]||AIS.design;const msgs=UI.ai||[];
- return `<aside class="aip ${UI.aiOpen?'open':''}" aria-label="AI 도우미" ${UI.aiOpen?'':'hidden'}><div class="aih"><span class="mav">${MASCOT(26)}</span><b>링키 매니저</b><span class="sp"></span><button class="ib" data-aireset aria-label="대화 새로 시작">${svgI('<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>',18)}</button><button class="ib" data-aiclose aria-label="닫기">${svgI('<path d="M6 6l12 12M18 6L6 18"/>',18)}</button></div>
- <div class="aib" id="aib">${msgs.length?`<div class="aimsgs">${msgs.map(m=>`<div class="aim ${m.r}">${m.r==='a'?`<span class="aiav">${MASCOT(26)}</span>`:''}<div>${m.h}</div></div>`).join('')}</div>`:`<div class="aisp"></div><div class="aihero"><div class="aiart"><span class="deco"></span><span class="aiblob">${MASCOT(110)}</span><span class="aibadge">✦ 무엇이든 물어보세요</span><span class="aibub">안녕하세요!<br>Linkcard 도우미 링키예요</span></div><div class="aitx"><b>${nm}뭐부터 도와드릴까요?</b><p>페이지 꾸미기부터 방문 분석, 상담 문구 작성까지 Linkcard에 관한 건 무엇이든 도와드릴게요.</p></div></div>`}
+ return `<aside class="aip ${UI.aiOpen?'open':''}" aria-label="AI 도우미" ${UI.aiOpen?'':'hidden'}><div class="aih"><span class="mav">${MASCOT(26)}</span><b>버찌 매니저</b><span class="sp"></span><button class="ib" data-aireset aria-label="대화 새로 시작">${svgI('<path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4h4"/>',18)}</button><button class="ib" data-aiclose aria-label="닫기">${svgI('<path d="M6 6l12 12M18 6L6 18"/>',18)}</button></div>
+ <div class="aib" id="aib">${msgs.length?`<div class="aimsgs">${msgs.map(m=>`<div class="aim ${m.r}">${m.r==='a'?`<span class="aiav">${MASCOT(26)}</span>`:''}<div>${m.h}</div></div>`).join('')}</div>`:`<div class="aisp"></div><div class="aihero"><div class="aiart"><span class="deco"></span><span class="aiblob">${MASCOT(110)}</span><span class="aibadge">✦ 무엇이든 물어보세요</span><span class="aibub">안녕하세요!<br>버찌 도우미예요</span></div><div class="aitx"><b>${nm}뭐부터 도와드릴까요?</b><p>페이지 꾸미기부터 방문 분석, 상담 문구 작성까지 버찌에 관한 건 무엇이든 도와드릴게요.</p></div></div>`}
  <div class="aiqh">이런 걸 물어봐 주세요</div><div class="aiqs">${qs.map(q=>`<button class="aiq" data-aiq="${esc(q)}"><span>${svgI('<path d="M12 4l1.8 5.2L19 11l-5.2 1.8L12 18l-1.8-5.2L5 11l5.2-1.8z" fill="currentColor"/>',14)}</span>${esc(q)}</button>`).join('')}</div></div>
- <div class="aiin"><textarea id="aiq" rows="3" placeholder="링키 매니저에게 무엇이든 물어보세요" aria-label="링키 매니저에게 질문"></textarea><button class="aisend" data-aisend aria-label="보내기">${svgI('<path d="M12 19V5M6 11l6-6 6 6"/>',16)}</button></div>
+ <div class="aiin"><textarea id="aiq" rows="3" placeholder="버찌 매니저에게 무엇이든 물어보세요" aria-label="버찌 매니저에게 질문"></textarea><button class="aisend" data-aisend aria-label="보내기">${svgI('<path d="M12 19V5M6 11l6-6 6 6"/>',16)}</button></div>
  <p class="aidis">자동 답변은 틀릴 수 있어요. 적용 전에 미리보기로 확인하세요.</p></aside>`}
 function shellHtml(p,views){const url=`${DOMAIN}/@${p.slug}`;const dt=dirty(p);
  return `<div class="shell ${UI.aiOpen?'aion':''}">
- <div class="mtop"><div class="logo"><b>L</b><span>Linkcard Studio</span></div><select class="psel" data-psel aria-label="페이지 선택">${S.pages.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.title)}</option>`).join('')}<option value="__new">+ 새 페이지</option></select><span class="sp"></span><button class="ib" data-aiopen aria-label="링키 매니저 열기">${MASCOT(26)}</button><button class="btn s k" data-publish>${p.ap.req?'검토 요청':'게시'}${dt?' •':''}</button></div>
+ <div class="mtop"><div class="logo"><b>B</b><span>버찌</span></div><select class="psel" data-psel aria-label="페이지 선택">${S.pages.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.title)}</option>`).join('')}<option value="__new">+ 새 페이지</option></select><span class="sp"></span><button class="ib" data-aiopen aria-label="버찌 매니저 열기">${MASCOT(26)}</button><button class="btn s k" data-publish>${p.ap.req?'검토 요청':'게시'}${dt?' •':''}</button></div>
  <div class="lft"><div class="lgrp"><nav class="rail" aria-label="페이지 목록"><div class="rmid"><button class="rgear" data-msubgo="set" aria-label="페이지 설정">${ic('gear')}</button>${S.pages.length>1?S.pages.map(x=>`<button class="rpg ${x.id===p.id?'on':''}" data-pg="${x.id}" title="${esc(x.title)}" aria-label="${esc(x.title)} 편집" ${x.id===p.id?'aria-current="page"':''}>${esc(INI(x.title))}</button>`).join(''):''}<button class="radd" data-newpage><span>${ic('plus')}</span>페이지 추가</button></div></nav>
   <div class="pvz"><div class="phone2"><div class="scr2" id="pvbox"><div class="scr lpbg" id="pv" style="${lpVars(p.design)}">${renderLP(p,snap(p),'pv')}</div></div></div>
   <div class="addr"><a href="#public" data-go="public">${esc(url)}</a><button class="pvi s" data-msubgo="set" aria-label="주소 바꾸기">${svgI('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',18)}</button><button class="pvi s" data-copy="https://${esc(url)}" aria-label="주소 복사">${ic('copy')}</button><button class="pvi s" data-go="public" aria-label="공개 페이지 열기">${svgI('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',18)}</button></div>
   <div class="pubrow"><span id="saved" class="saved">자동 저장</span><button class="btn s k" data-publish>${p.ap.req?'검토 요청':'게시하기'}${dt?' •':''}</button></div></div></div></div>
- <div class="rbot"><button class="rav ai" data-aitoggle aria-label="링키 매니저 ${UI.aiOpen?'닫기':'열기'}" aria-expanded="${!!UI.aiOpen}">${MASCOT(46)}<i>AI</i></button><button class="rav me" data-msubgo="team" aria-label="계정·플랜">${ic('user')}</button></div>
+ <div class="rbot"><button class="rav ai" data-aitoggle aria-label="버찌 매니저 ${UI.aiOpen?'닫기':'열기'}" aria-expanded="${!!UI.aiOpen}">${MASCOT(46)}<i>AI</i></button><button class="rav me" data-msubgo="team" aria-label="계정·플랜">${ic('user')}</button></div>
  <div class="mid" id="mid"><div class="midin"><nav class="tabs" aria-label="편집기 메뉴">${TABS.map(([k,l,i])=>`<button data-go="${k}" class="${UI.tab===k?'on':''}" ${UI.tab===k?'aria-current="page"':''}>${ic(i)}<span>${l}</span></button>`).join('')}</nav>
   <section class="col tabc t-${UI.tab}" id="main">${views[UI.tab](p)}</section></div></div>
  ${vAI(p)}
@@ -1242,7 +1243,7 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset,p=page();
  if(d.apset&&t.type!=='checkbox'){p.ap[d.apset]=t.value;save();refreshPv();return}
  if(d.dim!=null){p.design.dim=+t.value;t.previousElementSibling.textContent=`어둡게 ${t.value}%`;save();refreshPv();return}
  if(d.dcol){const [a,b]=d.dcol.split('.');if(b)p.design[a][b]=t.value.toUpperCase();else p.design[a]=t.value.toUpperCase();p.design.theme='custom';save();refreshPv();return}
- if(d.slug!=null){const v=t.value.trim().toLowerCase();const m=$('#slugmsg');const RES=['admin','login','api','edit','help','settings','www','linkcard'];let err='';if(!/^[a-z0-9][a-z0-9_-]{2,29}$/.test(v))err='영문 소문자·숫자·-·_ 3~30자로 입력하세요';else if(RES.includes(v))err='사용할 수 없는 주소예요';else if(S.pages.some(x=>x.id!==p.id&&x.slug===v))err='이미 쓰는 주소예요';m.textContent=err||'사용할 수 있어요'+(p.pub&&v!==p.pub.slug?' · 기존에 공유한 주소는 열리지 않게 됩니다':'');m.style.color=err?'var(--red)':'var(--ok)';if(!err){p.slug=v;save()}return}
+ if(d.slug!=null){const v=t.value.trim().toLowerCase();const m=$('#slugmsg');const RES=['admin','login','api','edit','help','settings','www','linkcard','buzzi','beozzi','buzzy','beojji'];let err='';if(!/^[a-z0-9][a-z0-9_-]{2,29}$/.test(v))err='영문 소문자·숫자·-·_ 3~30자로 입력하세요';else if(RES.includes(v))err='사용할 수 없는 주소예요';else if(S.pages.some(x=>x.id!==p.id&&x.slug===v))err='이미 쓰는 주소예요';m.textContent=err||'사용할 수 있어요'+(p.pub&&v!==p.pub.slug?' · 기존에 공유한 주소는 열리지 않게 됩니다':'');m.style.color=err?'var(--red)':'var(--ok)';if(!err){p.slug=v;save()}return}
  if(d.utm){UI.utm[d.utm]=t.value;const p2=page();const url=`https://${DOMAIN}/@${p2.slug}?utm_source=${encodeURIComponent(UI.utm.src)}&utm_medium=${encodeURIComponent(UI.utm.med)}&utm_campaign=${encodeURIComponent(UI.utm.camp)}`;$('#utmout').textContent=url;$('#utmcopy').dataset.copy=url;return}
 });
 document.addEventListener('change',async e=>{const t=e.target,d=t.dataset,p=page();if(t.closest('.lp'))return;
@@ -1576,7 +1577,7 @@ function covDlg(vid){const c=C();const v=c.cov.find(x=>x.id===vid);if(!v)return;
  <div class="f" style="margin-top:10px"><label>설계사 의견</label><textarea class="in" rows="2" data-modi="crm.covnote" data-id="${vid}">${esc(v.note||'')}</textarea></div>
  <div class="row" style="margin-top:12px"><button class="btn s" data-mod="crm.covmsg" data-a="${vid}">결과 안내 문구 복사</button><span class="note">상품 추천·비교 표현은 심의 대상이에요. 사실 위주로 안내하세요.</span></div>`,true)}
 const covMsg=v=>{const cl=C().clients.find(x=>x.id===v.cid)||{};const r=v.r||{};const lows=COVS.filter(k=>['low','no'].includes(r[k]));return `${cl.name||'고객'}님, 요청하신 보장분석을 마쳤어요.\n${COVS.map(k=>`· ${k}: ${LV[r[k]||'na'][0]}`).join('\n')}\n${lows.length?`${lows.join('·')} 보장은 한 번 더 살펴보시면 좋겠어요. `:''}편하신 시간에 자세히 설명드릴게요.\n${v.note?'\n'+v.note:''}`};
-function notifCheck(){const c=S().crm;if(!c||!c.notif||!LC.modOn('crm'))return;const n=c.sched.filter(x=>!x.done&&due(x)<0&&!x.noted);if(!n.length)return;n.forEach(x=>x.noted=1);LC.save();const msg=`지난 일정 ${n.length}건: ${n.slice(0,2).map(x=>x.title).join(', ')}`;try{if(window.Notification&&Notification.permission==='granted')new Notification('Linkcard 일정 알림',{body:msg});else toast(msg)}catch(_){toast(msg)}}
+function notifCheck(){const c=S().crm;if(!c||!c.notif||!LC.modOn('crm'))return;const n=c.sched.filter(x=>!x.done&&due(x)<0&&!x.noted);if(!n.length)return;n.forEach(x=>x.noted=1);LC.save();const msg=`지난 일정 ${n.length}건: ${n.slice(0,2).map(x=>x.title).join(', ')}`;try{if(window.Notification&&Notification.permission==='granted')new Notification('버찌 일정 알림',{body:msg});else toast(msg)}catch(_){toast(msg)}}
 LC.mod({id:'crm',name:'보험 고객관리',group:'보험 특화',ref:'보케어 참고',icon:'shield',color:'#3D7BF7',
  desc:'상담 일정·후속 연락 알림, 고객별 상담 이력, 보장분석 요청부터 결과 안내까지',
  sim:'알림은 브라우저 안에서만. 문자·알림톡 발송은 서버 필요',
@@ -1694,8 +1695,8 @@ const prof=p=>p.blocks.find(b=>b.t==='profile')||{};
 const urlOf=(p,q)=>`https://${LC.DOMAIN}/@${p.slug}${q?'?'+q:''}`;
 const ini=s=>(String(s||'').replace(/[\[\](){}<>\s]/g,'')||'?').slice(0,1);
 function pass(p,kind){const pr=prof(p);const d=p.design;const qr=LC.qrSvg(urlOf(p,'src=wallet'));
- return kind==='apple'?`<div class="wpass ap" style="--wc:${d.btn.c};--wk:${d.btn.k}"><div class="wh"><span class="wl">${ini(pr.org||'L')}</span><span>${esc(pr.org||'Linkcard')}</span></div><div class="wn"><small>이름</small><b>${esc(pr.name||'')}</b></div><div class="wf"><div><small>직함</small>${esc(pr.role||'')}</div><div><small>연락</small>${esc((p.blocks.find(b=>b.t==='contact')||{}).phone||'')}</div></div><div class="wq">${qr}</div></div>`
- :`<div class="wpass gg"><div class="wh"><span class="wl" style="background:${d.btn.c};color:${d.btn.k}">${ini(pr.name)}</span><span>${esc(pr.org||'Linkcard')}</span></div><b class="gn">${esc(pr.name||'')}</b><small>${esc(pr.role||'')}</small><div class="wq">${qr}</div></div>`}
+ return kind==='apple'?`<div class="wpass ap" style="--wc:${d.btn.c};--wk:${d.btn.k}"><div class="wh"><span class="wl">${ini(pr.org||'B')}</span><span>${esc(pr.org||'버찌')}</span></div><div class="wn"><small>이름</small><b>${esc(pr.name||'')}</b></div><div class="wf"><div><small>직함</small>${esc(pr.role||'')}</div><div><small>연락</small>${esc((p.blocks.find(b=>b.t==='contact')||{}).phone||'')}</div></div><div class="wq">${qr}</div></div>`
+ :`<div class="wpass gg"><div class="wh"><span class="wl" style="background:${d.btn.c};color:${d.btn.k}">${ini(pr.name)}</span><span>${esc(pr.org||'버찌')}</span></div><b class="gn">${esc(pr.name||'')}</b><small>${esc(pr.role||'')}</small><div class="wq">${qr}</div></div>`}
 function shareView(p){const w=W();const recv=w.recv.filter(r=>r.pid===p.id||LC.UI.recvAll).sort((a,b)=>b.t-a.t);const nfc='NDEFReader' in window;
  return `<div class="card"><h3>지갑 명함</h3><p class="note" style="margin-top:-6px">고객이 휴대폰 지갑 앱에 내 명함을 넣어 두고, 꺼내 볼 때마다 QR로 내 페이지가 열려요.</p>
  <div class="wgrid"><div>${pass(p,'apple')}<button class="btn s" data-mod="wallet.add" data-a="apple" style="margin-top:8px;width:100%;justify-content:center">Apple 지갑에 추가</button></div><div>${pass(p,'google')}<button class="btn s" data-mod="wallet.add" data-a="google" style="margin-top:8px;width:100%;justify-content:center">Google 지갑에 추가</button></div></div>
@@ -2041,7 +2042,7 @@ LC.mod({id:'polish',name:'화면 다듬기',group:'디자인',ref:'디자인 토
 <script data-module="stickers">
 /* ===== 모듈 10: 스티커 라이브러리 152종 =====
    3D 이모지 82 (Microsoft Fluent Emoji 3D, MIT License © Microsoft — 스프라이트 1장으로 내장)
-   한글 말풍선 40 · 손그림 장식 30 (Linkcard 자체 제작, 글꼴 Jua·Do Hyeon 사용)
+   한글 말풍선 40 · 손그림 장식 30 (버찌 자체 제작, 글꼴 Jua·Do Hyeon 사용)
    디자인 탭 스티커 섹션의 기본 그리드 아래에 붙고, 고르면 기존 스티커와 똑같이 최대 3개까지 페이지에 붙어요.
    자산: /mnt/project-files/linkcard-assets/stickers/ */
 (()=>{const {esc}=LC;
@@ -2060,7 +2061,7 @@ function section(p){const d=p.design;const g=LC.UI.stG||'3d';const sub=LC.UI.stS
  <div class="row stq"><input class="in" type="search" placeholder="찾기 (예: heart, 감사, 상담)" value="${esc(LC.UI.stQ||'')}" data-modi="stickers.q">${sel.length?`<span class="note">${sel.length}/3 붙임</span>`:''}</div>
  ${!q&&g==='3d'?`<div class="lchips sub">${['전체',...FLC.map(c=>c[0])].map(c=>`<button class="${sub===c?'on':''}" data-mod="stickers.sub" data-a="${c}">${c}</button>`).join('')}</div>`:''}
  <div class="stk stlg">${items.map(([k,h,t])=>`<button class="dtile st ${sel.includes(k)?'on':''}" data-stk="${esc(k)}" aria-pressed="${sel.includes(k)}" aria-label="스티커 ${esc(t)}" title="${esc(t)}">${h}</button>`).join('')||'<p class="note">찾는 스티커가 없어요.</p>'}</div>
- <p class="dnote" style="margin:8px 0 16px">3D 이모지: Microsoft Fluent Emoji (MIT License © Microsoft). 말풍선·손그림: Linkcard 자체 제작.</p></div>`}
+ <p class="dnote" style="margin:8px 0 16px">3D 이모지: Microsoft Fluent Emoji (MIT License © Microsoft). 말풍선·손그림: 버찌 자체 제작.</p></div>`}
 LC.mod({id:'stickers',name:'스티커 라이브러리',group:'디자인',ref:'Fluent Emoji 3D (MIT)',icon:'heart',color:'#FF6A88',
  desc:'3D 이모지 82종, 한글 말풍선 40종, 손그림 장식 30종을 디자인 탭에서 골라 페이지에 붙여요',
  sim:'없음',
@@ -2160,7 +2161,7 @@ function checks(mode,p){const o=[];const s=p.set,k=sdkOf(p);const ins=p.industry
  if(ins){const txt=(mode==='og'?[s.metaT,s.metaD]:[k.title,k.desc,k.b1,k.b2]).join(' ');const bad=['최고','1위','무조건','100%','보장해','확정','공짜'].filter(w=>txt.includes(w));o.push([!bad.length,'보험 광고 심의 주의 단어 없음',bad.length?bad.join(', '):'통과'])}
  return o}
 const bubble=(p,mode)=>{const s=p.set,k=sdkOf(p);if(mode==='og'){const t=s.metaT||p.title,d=s.metaD||String(prof(p).bio||'').replace(/\n/g,' ');return `<div class="kroom"><div class="kmsg me"><span class="kurl">${esc(urlOf(p))}</span></div><div class="kog"><div class="kim" style="${s.ogImg?`background-image:url(${esc(s.ogImg)})`:''}">${s.ogImg?'':'<span>이미지 없음</span>'}</div><div class="kt"><b>${esc(t)}</b><small>${esc(d)}</small><em>${esc(LC.DOMAIN)}</em></div></div></div>`}
- return `<div class="kroom"><div class="kfeed"><div class="kim" style="${k.img?`background-image:url(${esc(k.img)})`:''}">${k.img?'':'<span>이미지 없음</span>'}</div><div class="kt"><b>${esc(k.title)}</b><small>${esc(k.desc)}</small></div><div class="kbtns">${[k.b1,k.b2].filter(Boolean).map(b=>`<span>${esc(b)}</span>`).join('')}</div><div class="kfrom">${ic('link')} Linkcard</div></div></div>`};
+ return `<div class="kroom"><div class="kfeed"><div class="kim" style="${k.img?`background-image:url(${esc(k.img)})`:''}">${k.img?'':'<span>이미지 없음</span>'}</div><div class="kt"><b>${esc(k.title)}</b><small>${esc(k.desc)}</small></div><div class="kbtns">${[k.b1,k.b2].filter(Boolean).map(b=>`<span>${esc(b)}</span>`).join('')}</div><div class="kfrom">${ic('link')} 버찌</div></div></div>`};
 const code=(p,mode)=>{const s=p.set,k=sdkOf(p);const u=urlOf(p);if(mode==='og')return `<meta property="og:type" content="website">\n<meta property="og:url" content="${u}">\n<meta property="og:title" content="${s.metaT||p.title}">\n<meta property="og:description" content="${s.metaD||''}">\n<meta property="og:image" content="${u}/og.png">\n<meta property="og:image:width" content="800">\n<meta property="og:image:height" content="400">`;
  return `<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js"><\/script>\n<script>\nKakao.init('${k.key||'JAVASCRIPT_KEY'}');\nKakao.Share.sendDefault({\n  objectType: 'feed',\n  content: {\n    title: ${JSON.stringify(k.title)},\n    description: ${JSON.stringify(k.desc)},\n    imageUrl: '${u}/share.png',\n    link: { mobileWebUrl: '${u}', webUrl: '${u}' }\n  },\n  buttons: [\n${[[k.b1,k.b1u||u],[k.b2,k.b2u||u+'#lp-form']].filter(x=>x[0]).map(([l,h])=>`    { title: ${JSON.stringify(l)}, link: { mobileWebUrl: '${h}', webUrl: '${h}' } }`).join(',\n')}\n  ]\n});\n<\/script>`};
 function view(p){const mode=LC.UI.kMode||(p.kmode||'og');const s=p.set,k=sdkOf(p);const ck=checks(mode,p);const ok=ck.filter(c=>c[0]).length;

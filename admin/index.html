@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111111">
-<title>Linkcard Admin · 운영자 콘솔</title>
+<title>버찌 Admin · 운영자 콘솔</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet">
@@ -119,7 +119,7 @@ mark.flag{background:#FFE08A;border-radius:4px;padding:0 2px}
 .sheet .grab{width:40px;height:4px;border-radius:9px;background:#D5DAE0;margin:0 auto 10px}
 .sheet .nv{padding:14px 12px}
 </style></head><body><div id="app"></div>
-<script>/* ===== Linkcard Admin 코어 ===== */
+<script>/* ===== 버찌 Admin 코어 ===== */
 const KEY='linkcard-admin-v1';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -202,7 +202,7 @@ const navMods=()=>ORDER.filter(id=>modOn(id)&&MODS[id].nav&&canSee(id));
 function badge(id){const m=MODS[id];const n=m.badge?m.badge():0;return n?`<span class="bd">${n>99?'99+':n}</span>`:''}
 function render(){if(!canSee(U.view)||!modOn(U.view))U.view=navMods()[0]||'settings';const m=MODS[U.view];const groups={};navMods().forEach(id=>{const g=MODS[id].group||'';(groups[g]=groups[g]||[]).push(id)});
  const tabs=navMods().filter(id=>MODS[id].tab).slice(0,4);
- $('#app').innerHTML=`<div class="app"><nav class="side" aria-label="관리 메뉴"><div class="brand"><span class="lg">${ic('admin_panel_settings')}</span><span><b>Linkcard Admin</b><small>운영자 콘솔</small></span></div>
+ $('#app').innerHTML=`<div class="app"><nav class="side" aria-label="관리 메뉴"><div class="brand"><span class="lg">${ic('admin_panel_settings')}</span><span><b>버찌 Admin</b><small>운영자 콘솔</small></span></div>
  ${Object.entries(groups).map(([g,ids])=>`${g?`<div class="ng">${esc(g)}</div>`:''}${ids.map(id=>`<button class="nv ${U.view===id?'on':''}" data-go="${id}">${ic(MODS[id].icon)}<span>${esc(MODS[id].name)}</span>${badge(id)}</button>`).join('')}`).join('')}
  <div class="sp"></div><div class="note" style="padding:12px">보기 역할: <b>${esc(ROLES[S.role].n)}</b><br>모든 처리는 감사 기록에 남아요.</div></nav>
  <main class="main"><header class="top"><h1>${U.imp?esc(U.imp.name)+'님 화면':esc(m.title||m.name)}</h1><button class="sbox" data-cmd aria-label="검색">${ic('search')}<span>회원·결제·페이지 검색</span><kbd>Ctrl K</kbd></button><button class="ib" data-go="home" aria-label="오늘 할 일">${ic('notifications')}${(()=>{const n=todos().reduce((a,t)=>a+t.n,0);return n?`<span class="bd">${n}</span>`:''})()}</button></header>
@@ -280,7 +280,7 @@ ADM.mod({id:'users',name:'회원',short:'회원',icon:'group',group:'고객',nav
  badge(){return 0},
  impView(){const S=ADM.S;const u=S.users.find(x=>x.id===ADM.U.imp.id);if(!u)return '';const rv=(S.reviews||[]).filter(r=>r.uid===u.id);const pays=(S.pays||[]).filter(p=>p.uid===u.id);
   return `<div class="card" style="background:#FFF6EC"><b>${ic('lock')} 읽기 전용</b><p class="note" style="margin:4px 0 0">회원이 보는 내용을 그대로 보여 줘요. 저장·게시·결제 버튼은 눌리지 않아요. 실제 서비스에서는 회원 편집기를 읽기 전용 토큰으로 열어요.</p></div>
-  <div class="grid g3">${[...Array(u.pages)].map((_,i)=>`<div class="card"><div class="row"><b>${['디지털 명함','보험 상담 페이지','재무 포트폴리오','홍보 페이지','이벤트'][i]}</b><span class="sp"></span>${i<u.pub?'<span class="tag g">공개 중</span>':'<span class="tag">비공개</span>'}</div><p class="note">linkcard.kr/${esc(u.email.split('@')[0])}${i?'/'+(i+1):''}</p><button class="btn s" disabled>편집 (읽기 전용)</button></div>`).join('')}</div>
+  <div class="grid g3">${[...Array(u.pages)].map((_,i)=>`<div class="card"><div class="row"><b>${['디지털 명함','보험 상담 페이지','재무 포트폴리오','홍보 페이지','이벤트'][i]}</b><span class="sp"></span>${i<u.pub?'<span class="tag g">공개 중</span>':'<span class="tag">비공개</span>'}</div><p class="note">buzzi.kr/${esc(u.email.split('@')[0])}${i?'/'+(i+1):''}</p><button class="btn s" disabled>편집 (읽기 전용)</button></div>`).join('')}</div>
   <div class="grid g2"><div class="card"><h3>회원이 보는 심의 현황</h3>${rv.map(r=>`<div class="row" style="padding:6px 0;font-size:13px"><span>${esc(r.page)} ${esc(r.ver)}</span><span class="sp"></span><span class="tag ${r.st==='pending'?'o':r.st==='approved'?'g':'r'}">${r.st==='pending'?'검토 중':r.st==='approved'?'승인':'반려'}</span></div>`).join('')||'<p class="note">심의 요청이 없어요.</p>'}</div>
   <div class="card"><h3>회원이 보는 결제 내역</h3>${pays.slice(0,5).map(p=>`<div class="row" style="padding:6px 0;font-size:13px"><span>${fD(p.t)}</span><span class="sp"></span><b>${won(p.amount)}</b></div>`).join('')||'<p class="note">결제 내역이 없어요.</p>'}</div></div>`},
  search(q){return ADM.S.users.filter(u=>(u.name+u.email+u.phone).toLowerCase().includes(q)).map(u=>({id:u.id,t:u.name,s:u.email+' · '+PLN[u.plan][0],ic:'person'}))},
@@ -441,8 +441,8 @@ const ACT=[['warn','경고만','campaign','회원에게 경고 메일을 보내�
 const uN=id=>((ADM.S.users||[]).find(u=>u.id===id)||{}).name||'회원';
 ADM.mod({id:'reports',name:'신고 처리',short:'신고',icon:'flag',group:'처리함',nav:1,roles:['cs'],
  seed(s){s.reports=[];const D=[['허위·과장 광고','“원금 100% 보장” 문구가 있어요',3],['사칭','다른 설계사 사진과 이름을 그대로 썼어요',1],['사기·스팸','링크를 누르면 도박 사이트로 가요',2],['개인정보 노출','고객 후기에 제 실명과 전화번호가 나와요',1],['저작권 침해','제가 찍은 사진을 허락 없이 썼어요',1],['허위·과장 광고','“업계 1위” 근거가 없어요',2],['기타','연락이 안 돼요',1]];
-  D.forEach(([c,d,n],i)=>{const u=pick(s.users);s.reports.push({id:uid(),uid:u.id,page:pick(['디지털 명함','보험 상담 페이지','홍보 페이지']),url:`linkcard.kr/${u.email.split('@')[0]}`,cat:c,detail:d,cnt:n,by:pick(['방문자(비회원)','회원','소속사 준법감시','자동 탐지']),t:NOW-rint(1,90)*36e5,st:i===6?'appeal':'open',hist:[]})});
-  for(let i=0;i<10;i++){const u=pick(s.users);const ok=rnd()<.6;s.reports.push({id:uid(),uid:u.id,page:'디지털 명함',url:`linkcard.kr/${u.email.split('@')[0]}`,cat:pick(CAT),detail:'처리된 신고',cnt:1,by:'방문자(비회원)',t:NOW-rint(5,120)*DAY,st:ok?'actioned':'dismissed',action:ok?pick(['warn','hide']):'',hist:[]})}},
+  D.forEach(([c,d,n],i)=>{const u=pick(s.users);s.reports.push({id:uid(),uid:u.id,page:pick(['디지털 명함','보험 상담 페이지','홍보 페이지']),url:`buzzi.kr/${u.email.split('@')[0]}`,cat:c,detail:d,cnt:n,by:pick(['방문자(비회원)','회원','소속사 준법감시','자동 탐지']),t:NOW-rint(1,90)*36e5,st:i===6?'appeal':'open',hist:[]})});
+  for(let i=0;i<10;i++){const u=pick(s.users);const ok=rnd()<.6;s.reports.push({id:uid(),uid:u.id,page:'디지털 명함',url:`buzzi.kr/${u.email.split('@')[0]}`,cat:pick(CAT),detail:'처리된 신고',cnt:1,by:'방문자(비회원)',t:NOW-rint(5,120)*DAY,st:ok?'actioned':'dismissed',action:ok?pick(['warn','hide']):'',hist:[]})}},
  badge(){return ADM.S.reports.filter(r=>r.st==='open'||r.st==='appeal').length},
  todo(){const R=ADM.S.reports;return [{l:'신고 접수',s:R.filter(r=>r.st==='open'&&r.cnt>1).length+'건은 여러 번 신고됨',n:R.filter(r=>r.st==='open').length,ic:'flag',bg:'#FDECEE',fg:'#D92D3A'},{l:'이의 제기',s:'재검토 필요',n:R.filter(r=>r.st==='appeal').length,ic:'gavel',bg:'#EFEAFF',fg:'#6A47DD'}]},
  search(q){return ADM.S.reports.filter(r=>(uN(r.uid)+r.url+r.cat).toLowerCase().includes(q)).map(r=>({id:r.id,t:`${r.cat} · ${uN(r.uid)}`,s:ST[r.st][0]}))},
@@ -465,7 +465,7 @@ ADM.mod({id:'reports',name:'신고 처리',short:'신고',icon:'flag',group:'처
 <script data-module="tickets">
 /* 모듈: 1:1 문의 */
 (()=>{const ST={new:['새 문의','r'],wait:['회원 답변 대기','o'],done:['완료','g']};
-const MAC=[['결제·환불 안내','안녕하세요, Linkcard입니다. 결제 후 7일 이내이고 사용 이력이 없으면 전액 환불돼요. 관리 > 플랜에서 환불 요청을 남겨 주세요.'],['심의 진행 안내','소속사 준법감시 담당자가 검토 중이에요. 보통 1~2영업일 걸리고, 결과는 알림으로 알려드려요.'],['도메인 연결 방법','관리 > 페이지 설정 > 커스텀 도메인에서 CNAME 값을 복사해 도메인 업체에 등록해 주세요. 반영까지 최대 24시간 걸려요.'],['로그인 문제','로그인 화면의 \"비밀번호 찾기\"로 재설정 메일을 받아 주세요. 메일이 안 오면 스팸함도 확인해 주세요.']];
+const MAC=[['결제·환불 안내','안녕하세요, 버찌입니다. 결제 후 7일 이내이고 사용 이력이 없으면 전액 환불돼요. 관리 > 플랜에서 환불 요청을 남겨 주세요.'],['심의 진행 안내','소속사 준법감시 담당자가 검토 중이에요. 보통 1~2영업일 걸리고, 결과는 알림으로 알려드려요.'],['도메인 연결 방법','관리 > 페이지 설정 > 커스텀 도메인에서 CNAME 값을 복사해 도메인 업체에 등록해 주세요. 반영까지 최대 24시간 걸려요.'],['로그인 문제','로그인 화면의 \"비밀번호 찾기\"로 재설정 메일을 받아 주세요. 메일이 안 오면 스팸함도 확인해 주세요.']];
 const uN=id=>((ADM.S.users||[]).find(u=>u.id===id)||{}).name||'회원';
 ADM.mod({id:'tickets',name:'1:1 문의',short:'문의',icon:'support_agent',group:'처리함',nav:1,roles:['cs'],
  seed(s){const Q=[['결제','환불하고 싶어요','실수로 PRO를 결제했어요.'],['심의','승인이 너무 늦어요','3일째 검토 중이에요.'],['기능','명함 QR이 안 열려요','인쇄한 QR을 찍으면 오류가 나요.'],['도메인','내 도메인 연결은 어떻게 하나요?',''],['계정','로그인이 안 돼요','비밀번호를 바꿨는데도 안 돼요.'],['기능','팀원 초대 메일이 안 가요',''],['제안','카카오 알림톡 연동 해 주세요','']];
