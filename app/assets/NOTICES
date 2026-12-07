@@ -2006,11 +2006,15 @@ file_selector_platform_interface
 file_selector_windows
 flutter_plugin_android_lifecycle
 go_router
+google_fonts
 image_picker_for_web
 image_picker_macos
 image_picker_platform_interface
 listen
 material_ui
+path_provider
+path_provider_android
+path_provider_foundation
 path_provider_linux
 path_provider_platform_interface
 shared_preferences
@@ -21525,6 +21529,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 --------------------------------------------------------------------------------
+jni_flutter
 jni_util
 
 Copyright 2026, the Dart project authors.
