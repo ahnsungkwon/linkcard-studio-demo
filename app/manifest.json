@@ -1,0 +1,36 @@
+{
+  "name": "버찌",
+  "short_name": "버찌",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F6F2EE",
+  "theme_color": "#8E2C5E",
+  "description": "내 모든 링크와 취향이 맺히는 곳, 버찌",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "ko"
+}
