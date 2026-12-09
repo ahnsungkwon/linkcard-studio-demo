@@ -53,6 +53,12 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script>
+    // 예전 공개 명함 주소(buzzi.bio/app/#/@아이디)는 경로형(buzzi.bio/@아이디)으로 옮긴다.
+    if (/(^|\.)buzzi\.bio$/.test(location.hostname) && /^#\/@[^\/?#]+$/.test(location.hash)) {
+      location.replace('/' + location.hash.slice(2));
+    }
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
